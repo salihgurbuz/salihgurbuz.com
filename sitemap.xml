@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://salihgurbuz.com/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://salihgurbuz.com/ozgecmis.html</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://salihgurbuz.com/en/</loc></url>
-  <url><loc>https://salihgurbuz.com/en/cv.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://salihgurbuz.com/</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://salihgurbuz.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://salihgurbuz.com/en/"/></url>
+  <url><loc>https://salihgurbuz.com/en/</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://salihgurbuz.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://salihgurbuz.com/en/"/></url>
+  <url><loc>https://salihgurbuz.com/ozgecmis.html</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://salihgurbuz.com/ozgecmis.html"/><xhtml:link rel="alternate" hreflang="en" href="https://salihgurbuz.com/en/cv.html"/></url>
+  <url><loc>https://salihgurbuz.com/en/cv.html</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://salihgurbuz.com/ozgecmis.html"/><xhtml:link rel="alternate" hreflang="en" href="https://salihgurbuz.com/en/cv.html"/></url>
 </urlset>
