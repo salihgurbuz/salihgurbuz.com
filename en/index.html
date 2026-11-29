@@ -167,39 +167,30 @@ body.git-sol{transform:translateX(-35%)}body.git-sag{transform:translateX(35%)}
 @media (prefers-reduced-motion:reduce){html.gel-sag body,html.gel-sol body{animation:none}body.git-sol,body.git-sag{transform:none}}
 
 
-/* Radyo arşivi: Medya Görünenler ve Ötesi */
-.arsiv{margin:26px 0 28px;background:var(--lacivert);color:var(--kagit);border-radius:10px;padding:28px 30px 24px;position:relative;overflow:hidden}
-.arsiv::after{content:"";position:absolute;right:-70px;bottom:-70px;width:220px;height:220px;border-radius:50%;border:30px solid rgba(181,71,94,.2);pointer-events:none}
-.arsiv-ust{display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
-.arsiv-ikon{flex:none;width:52px;height:52px;border-radius:50%;background:var(--gul);display:grid;place-items:center;color:#fff}
-.arsiv-ust h3{margin:0;font-family:var(--f-baslik);font-weight:600;font-size:1.45rem;color:#fff}
-.arsiv-ust p{margin:2px 0 0;font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#f3b8c4}
-.arsiv-sekmeler{position:relative;z-index:1;display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
-.arsiv-sekme{flex:1 1 220px;text-align:left;background:transparent;border:1px solid rgba(255,253,248,.3);border-radius:8px;color:var(--kagit);padding:10px 14px;font:inherit;cursor:pointer;display:flex;flex-direction:column}
-.arsiv-sekme b{font-family:var(--f-baslik);font-weight:600;font-size:1.05rem}
-.arsiv-sekme span{font-size:.82rem;color:#c9c2b4}
-.arsiv-sekme.etkin{background:var(--kagit);color:var(--lacivert);border-color:var(--kagit)}
-.arsiv-sekme.etkin span{color:var(--soluk)}
-.arsiv-kontrol{display:flex;align-items:center;gap:10px;margin:0 0 8px}
-.arsiv-kontrol .arsiv-simdi{flex:1;margin:0}
-.arsiv-git{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,253,248,.35);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
-.arsiv-git:hover{background:var(--gul);border-color:var(--gul)}
-.arsiv-git:disabled{opacity:.3;cursor:default;background:transparent;border-color:rgba(255,253,248,.35)}
-.arsiv-liste[hidden]{display:none}
-.arsiv-oynatici{position:relative;z-index:1;margin:18px 0 16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:12px 14px}
-.arsiv-simdi{margin:0 0 8px;font-size:.92rem;color:#d9d2c3}
-.arsiv-simdi b{color:#fff}
-.arsiv-ekran{height:0;overflow:hidden;border-radius:6px;transition:height .3s}
-.arsiv-ekran.acik{height:110px}
-.arsiv-ekran iframe{width:100%;height:110px;border:0;display:block;background:#111}
-.arsiv-liste{position:relative;z-index:1;list-style:none;margin:0;padding:0 4px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;max-height:236px;overflow-y:auto}
-.arsiv-liste button{width:100%;text-align:left;background:transparent;border:1px solid rgba(255,253,248,.28);border-radius:8px;color:var(--kagit);padding:9px 12px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:1px}
-.arsiv-liste button b{font-weight:600}
-.arsiv-liste button span{font-size:.82rem;color:#c9c2b4}
-.arsiv-liste button:hover{border-color:#f3b8c4}
-.arsiv-liste button.etkin{background:var(--gul);border-color:var(--gul)}
-.arsiv-liste button.etkin span{color:#fde9ee}
-@media (max-width:640px){.arsiv{padding:22px 18px 18px}.arsiv-liste{grid-template-columns:1fr 1fr}}
+.haftanin-videosu{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;background:var(--gul);color:#fff;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
+/* Bu haftanın radyo yayınları */
+.hafta{margin:26px 0 28px;background:var(--lacivert);color:var(--kagit);border-radius:10px;padding:28px 30px 26px;position:relative;overflow:hidden}
+.hafta::after{content:"";position:absolute;right:-70px;bottom:-70px;width:220px;height:220px;border-radius:50%;border:30px solid rgba(181,71,94,.2);pointer-events:none}
+.hafta-ust{display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+.hafta-ikon{flex:none;width:52px;height:52px;border-radius:50%;background:var(--gul);display:grid;place-items:center;color:#fff}
+.hafta-ust h3{margin:0;font-family:var(--f-baslik);font-weight:600;font-size:1.45rem;color:#fff}
+.hafta-ust p{margin:2px 0 0;font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#f3b8c4}
+.hafta-kartlar{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 0}
+.hafta-kart{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,253,248,.22);border-radius:10px;padding:16px 18px}
+.hafta-kart.etkin{background:var(--kagit);color:var(--lacivert);border-color:var(--kagit)}
+.hafta-kart.etkin .hafta-alt{color:var(--soluk)}
+.hafta-oynat{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--gul);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);transition:transform .2s}
+.hafta-oynat:hover{transform:scale(1.07)}
+.hafta-oynat svg{margin-left:3px}
+.hafta-metin{min-width:0}
+.hafta-metin h4{margin:0;font-family:var(--f-baslik);font-weight:600;font-size:1.12rem}
+.hafta-alt{margin:3px 0 0;font-size:.86rem;color:#c9c2b4}
+.hafta-alt b{font-weight:600}
+.hafta-ekran{position:relative;z-index:1;height:0;overflow:hidden;border-radius:8px;transition:height .3s;margin-top:14px}
+.hafta-ekran.acik{height:110px}
+.hafta-ekran iframe{width:100%;height:110px;border:0;display:block;background:#111}
+.hafta-not{position:relative;z-index:1;margin:16px 0 0;font-size:.85rem;color:#c9c2b4}
+@media (max-width:700px){.hafta{padding:22px 18px 20px}.hafta-kartlar{grid-template-columns:1fr}}
 
 @media (max-width:380px){.marka img{height:48px}.sosyal a{width:32px;height:32px}}
 /* Giriş */
@@ -401,7 +392,7 @@ footer .kap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <article class="program">
           <span class="kanal">Radyo Gençlik · 2026</span>
           <h3>Medya ve Çocuk</h3>
-          <span class="sayi"><i>Media and the Child</i> · Weekdays, 16:00 · <a href="#medya-cocuk-arsiv">Listen</a></span>
+          <span class="sayi"><i>Media and the Child</i> · Weekdays, 16:00 · <a href="#bu-hafta">This week's episode</a></span>
         </article>
         <article class="program">
           <span class="kanal">Ribat FM · 2025-2026</span>
@@ -411,7 +402,7 @@ footer .kap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <article class="program">
           <span class="kanal">Ribat FM · 2025-2026</span>
           <h3>Medya: Görünenler ve Ötesi</h3>
-          <span class="sayi"><i>Media: The Visible and Beyond</i> · 22 episodes · <a href="#medya-arsiv">Listen</a></span>
+          <span class="sayi"><i>Media: The Visible and Beyond</i> · 22 episodes · <a href="#bu-hafta">This week's episode</a></span>
         </article>
         <article class="program">
           <span class="kanal">Radyo Gençlik · 2021-2023</span>
@@ -419,63 +410,23 @@ footer .kap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <span class="sayi"><i>The Matter of Communication</i> · Programme series</span>
         </article>
       </div>
-      <div class="arsiv" id="radyo-arsiv">
-        <div class="arsiv-ust">
-          <span class="arsiv-ikon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 10a8 8 0 0 1 16 0v6a2 2 0 0 1-2 2h-1v-7h3M4 11h3v7H6a2 2 0 0 1-2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div><h3>Radio archive</h3><p>Every episode in one place · in Turkish</p></div>
+      <div class="hafta" id="bu-hafta">
+        <div class="hafta-ust">
+          <span class="hafta-ikon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 10a8 8 0 0 1 16 0v6a2 2 0 0 1-2 2h-1v-7h3M4 11h3v7H6a2 2 0 0 1-2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>This week on air</h3><p>A new episode every week · in Turkish</p></div>
         </div>
-        <div class="arsiv-sekmeler" role="tablist">
-          <button type="button" role="tab" class="arsiv-sekme etkin" data-liste="mc" id="medya-cocuk-arsiv"><b>Medya ve Çocuk</b><span>Radyo Gençlik · 13 episodes</span></button>
-          <button type="button" role="tab" class="arsiv-sekme" data-liste="mgo" id="medya-arsiv"><b>Medya: Görünenler ve Ötesi</b><span>Ribat FM · 23 recordings</span></button>
+        <div class="hafta-kartlar">
+          <article class="hafta-kart" data-program="mc" data-id="1NEak8JVj2oxzEi5lJW82UDJ2TSb739Lz">
+            <button type="button" class="hafta-oynat" aria-label="Listen to Medya ve Çocuk"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
+            <div class="hafta-metin"><h4>Medya ve Çocuk</h4><p class="hafta-alt">Radyo Gençlik · <b class="hafta-bolum">Episode 1</b> · <span class="hafta-tarih">October 26, 2026</span></p></div>
+          </article>
+          <article class="hafta-kart" data-program="mgo" data-id="1Uho84smopnEMnYLxlJWptC4oA-KVnp5z">
+            <button type="button" class="hafta-oynat" aria-label="Listen to Medya: Görünenler ve Ötesi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
+            <div class="hafta-metin"><h4>Medya: Görünenler ve Ötesi</h4><p class="hafta-alt">Ribat FM · <b class="hafta-bolum">Episode 1</b> · <span class="hafta-tarih">March 11, 2026</span></p></div>
+          </article>
         </div>
-        <div class="arsiv-oynatici">
-          <div class="arsiv-kontrol">
-            <button type="button" class="arsiv-git" id="arsivOnceki" aria-label="Previous in list"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <p class="arsiv-simdi" id="arsivSimdi">Tap an episode to listen.</p>
-            <button type="button" class="arsiv-git" id="arsivSonraki" aria-label="Next in list"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
-          <div class="arsiv-ekran" id="arsivEkran"></div>
-        </div>
-        <ul class="arsiv-liste" data-liste="mc">
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 13</b><span>November 16, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 12</b><span>November 10, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 11</b><span>November 9, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 10</b><span>November 6, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 9</b><span>November 5, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 8</b><span>November 4, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 7</b><span>November 3, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 6</b><span>November 2, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 5</b><span>October 30, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 4</b><span>October 29, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 3</b><span>October 28, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 2</b><span>October 27, 2026</span></button></li>
-          <li><button type="button" data-id="1NEak8JVj2oxzEi5lJW82UDJ2TSb739Lz"><b>Episode 1</b><span>October 26, 2026</span></button></li>
-        </ul>
-        <ul class="arsiv-liste" data-liste="mgo" hidden>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 22</b><span>October 21, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 21</b><span>October 14, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 20</b><span>October 7, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 19</b><span>September 30, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 18</b><span>September 23, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 17</b><span>August 26, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 16</b><span>August 19, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 15</b><span>July 22, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 14</b><span>July 15, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 13</b><span>July 8, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 12</b><span>June 24, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 11</b><span>June 17, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 10</b><span>June 3, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 9</b><span>May 20, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 8</b><span>May 13, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 7</b><span>May 6, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 6 · part 1</b><span>April 29, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 6 · part 2</b><span>April 29, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 5</b><span>April 15, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 4</b><span>April 8, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 3</b><span>April 1, 2026</span></button></li>
-          <li><button type="button" data-id="KALDIRILDI"><b>Episode 2</b><span>March 18, 2026</span></button></li>
-          <li><button type="button" data-id="1Uho84smopnEMnYLxlJWptC4oA-KVnp5z"><b>Episode 1</b><span>March 11, 2026</span></button></li>
-        </ul>
+        <div class="hafta-ekran" id="haftaEkran"></div>
+        <p class="hafta-not">Every Monday a new episode of each programme goes live.</p>
       </div>
       <a class="youtube" href="https://youtube.com/@iletisimgunlugu" target="_blank" rel="noopener">
         <img src="../img/youtube-iletisim-gunlugu.jpg" alt="Banner of the İletişim Günlüğü YouTube channel" width="962" height="256" loading="lazy">
@@ -519,9 +470,9 @@ footer .kap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="bolum" id="dinle">
     <div class="kap">
       <h2>Listen and watch</h2>
-      <p class="giris-metni">Selected recordings from the İletişim Günlüğü (Communication Diary) channel, in Turkish. Press play and the list plays in order.</p>
+      <p class="giris-metni"><b class="haftanin-videosu">This week</b> Each week one recording from the İletişim Günlüğü channel (in Turkish) is featured. When it ends, the playlist continues.</p>
       <div class="oynatici">
-        <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLpmNT3Atl_fx6WvcMI9XJkXj-Gzmn7KCg" title="Salih Gürbüz, İletişim Günlüğü playlist" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe id="haftaVideo" data-sira="1" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLpmNT3Atl_fx6WvcMI9XJkXj-Gzmn7KCg&amp;index=1" title="Salih Gürbüz, İletişim Günlüğü: recording of the week" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
       <p class="tumu"><a href="https://www.youtube.com/playlist?list=PLpmNT3Atl_fx6WvcMI9XJkXj-Gzmn7KCg" target="_blank" rel="noopener">Open the full playlist on YouTube</a></p>
     </div>
@@ -826,32 +777,16 @@ footer .kap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   }catch(e){}
 })();
 (function(){
-  var kutu=document.getElementById('radyo-arsiv'); if(!kutu)return;
-  var ekran=document.getElementById('arsivEkran'),simdi=document.getElementById('arsivSimdi'),onc=document.getElementById('arsivOnceki'),son=document.getElementById('arsivSonraki');
-  var listeler=kutu.querySelectorAll('.arsiv-liste'),sekmeler=kutu.querySelectorAll('.arsiv-sekme'),etkin=null;
-  function gorunen(){return kutu.querySelector('.arsiv-liste:not([hidden])');}
-  function butonlar(){return Array.prototype.slice.call(gorunen().querySelectorAll('button'));}
-  function dugmeler(){var l=butonlar(),i=l.indexOf(etkin);onc.disabled=i<1;son.disabled=i<0||i>=l.length-1;}
-  function cal(b){
-    if(etkin)etkin.classList.remove('etkin'); b.classList.add('etkin'); etkin=b;
-    ekran.innerHTML='<iframe src="https://drive.google.com/file/d/'+b.dataset.id+'/preview" allow="autoplay" title="'+b.querySelector('b').textContent+'"></iframe>';
-    ekran.classList.add('acik');
-    var ad=kutu.querySelector('.arsiv-sekme.etkin b').textContent;
-    simdi.innerHTML='<b>'+ad+'</b> · '+b.querySelector('b').textContent+' · '+b.querySelector('span').textContent;
-    var ul=b.closest('ul'),li=b.parentNode; if(li.offsetTop<ul.scrollTop||li.offsetTop+li.offsetHeight>ul.scrollTop+ul.clientHeight)ul.scrollTop=li.offsetTop-8; dugmeler();
-  }
-  function sekme(k){
-    sekmeler.forEach(function(t){t.classList.toggle('etkin',t.dataset.liste===k);t.setAttribute('aria-selected',t.dataset.liste===k);});
-    listeler.forEach(function(l){l.hidden=l.dataset.liste!==k;}); dugmeler();
-  }
-  sekmeler.forEach(function(t){t.addEventListener('click',function(){sekme(t.dataset.liste);});});
-  listeler.forEach(function(l){l.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b!==etkin)cal(b);});});
-  onc.addEventListener('click',function(){var l=butonlar(),i=l.indexOf(etkin);if(i>0)cal(l[i-1]);});
-  son.addEventListener('click',function(){var l=butonlar(),i=l.indexOf(etkin);if(i<0)cal(l[0]);else if(i<l.length-1)cal(l[i+1]);});
-  function hash(){if(location.hash==='#medya-arsiv')sekme('mgo');else if(location.hash==='#medya-cocuk-arsiv')sekme('mc');}
-  hash(); window.addEventListener('hashchange',hash);
+  var kutu=document.getElementById('bu-hafta'); if(!kutu)return;
+  var ekran=document.getElementById('haftaEkran'),etkin=null;
+  kutu.querySelectorAll('.hafta-kart').forEach(function(k){
+    k.querySelector('.hafta-oynat').addEventListener('click',function(){
+      if(etkin===k)return; if(etkin)etkin.classList.remove('etkin'); k.classList.add('etkin'); etkin=k;
+      ekran.innerHTML='<iframe src="https://drive.google.com/file/d/'+k.dataset.id+'/preview" allow="autoplay" title="'+k.querySelector('h4').textContent+'"></iframe>';
+      ekran.classList.add('acik');
+    });
+  });
   ekran.addEventListener('contextmenu',function(e){e.preventDefault();});
-  dugmeler(); son.disabled=false;
 })();
 </script>
 </body>
