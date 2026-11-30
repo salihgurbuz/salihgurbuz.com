@@ -94,6 +94,9 @@ section{padding-block:clamp(44px,6vw,72px)}
 .hafta-kart h4,.not-kart h4{margin:6px 0 0;font:900 22px/1.1 Archivo,sans-serif;text-transform:uppercase}
 .hafta-alt{margin:0;font:700 12px/1.4 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mavi)}
 .hafta-alt b{font-weight:700}
+.hafta-alt b::before{content:"· "}
+.hafta-tarih{display:block;margin-top:2px;color:var(--gri2);letter-spacing:.08em}
+.hafta-kart.etkin .hafta-tarih{color:#c9ccd6}
 .oynat{flex:none;display:grid;place-items:center;width:60px;height:60px;border:0;background:var(--siyah);color:var(--sari);cursor:pointer}
 .oynat:hover{background:var(--mavi)}
 .hafta-kart.etkin{background:var(--siyah);color:#fff}.hafta-kart.etkin .oynat{background:var(--sari);color:var(--siyah)}.hafta-kart.etkin .hafta-alt{color:var(--sari)}
@@ -102,10 +105,10 @@ section{padding-block:clamp(44px,6vw,72px)}
 .hafta-ekran.acik{display:block}
 .hafta-ekran iframe{display:block;width:100%;height:120px;border:0}
 .hafta-not{margin:14px 0 0;font-size:14px;color:var(--gri)}
-.programlar{margin-top:40px;border-top:var(--kenar)}
-.program{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:16px 0;border-bottom:1px solid #cfcabd}
-.program h3{margin:0;font:900 clamp(20px,2.4vw,26px)/1.15 Archivo,sans-serif;text-transform:uppercase}
-.program span{font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gri)}
+.programlar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px}
+.programlar span{font:700 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gri);margin-right:6px}
+.programlar b{display:inline-flex;align-items:baseline;gap:8px;padding:8px 12px;border:var(--kenar);background:#fff;font:700 14px Inter,sans-serif}
+.programlar i{font-style:normal;font-weight:600;font-size:12px;color:var(--gri);letter-spacing:.04em}
 
 /* Dinle ve izle */
 .izle{background:var(--siyah);color:#fff}
@@ -124,6 +127,14 @@ section{padding-block:clamp(44px,6vw,72px)}
 .galeri figure:hover img{filter:none;transform:scale(1.03)}
 .galeri figcaption{position:absolute;left:0;bottom:0;padding:10px 16px;background:var(--sari);font:700 13px Inter,sans-serif;letter-spacing:.14em}
 
+
+@media (max-width:719px){
+  .galeri .ig3{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1*clamp(20px,4vw,40px));padding-right:20px}
+  .galeri figure{flex:0 0 72%;scroll-snap-align:start}
+  .kitap-zemin{min-height:230px;padding:24px 16px}.kitap-zemin img{height:200px}
+  .hakkinda-foto img{aspect-ratio:1/1}
+  section{padding-block:40px}
+}
 /* Günün cümlesi */
 .gunluk-kart{margin:0;padding:clamp(28px,5vw,56px);background:var(--mavi);color:#fff}
 .gunluk-ust{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:0 0 20px}
@@ -146,6 +157,10 @@ section{padding-block:clamp(44px,6vw,72px)}
 .alanlar{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:24px 0 0;padding:0}
 .alanlar li{padding:6px 12px;border:var(--kenar);font:600 13px Inter,sans-serif;letter-spacing:.04em}
 .tumu{margin:28px 0 0;font-weight:700}
+.devam{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin-top:18px;padding:0 18px;border:var(--kenar);background:transparent;color:var(--siyah);font:700 14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.devam::after{content:"↓"}.devam[aria-expanded="true"]::after{content:"↑"}
+.devam:hover{background:var(--siyah);color:#fff}
+.katla p:first-child{margin-top:18px}
 @media (min-width:1000px){.hakkinda .kap{grid-template-columns:5fr 7fr;gap:64px}.hakkinda-foto{position:sticky;top:110px}}
 
 /* Kitaplar */
@@ -163,12 +178,12 @@ section{padding-block:clamp(44px,6vw,72px)}
 .ed img{flex:none;width:64px;height:94px;object-fit:cover}
 .ed h4{margin:6px 0 4px;font:900 17px/1.15 Archivo,sans-serif}
 .ed p{margin:0;font-size:14px;color:var(--gri)}
-.bolumler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.bolumler article{background:#fff;border:var(--kenar);padding:14px}
-.bolumler img{width:100%;aspect-ratio:2/3;object-fit:cover}
-.bolumler h4{margin:12px 0 2px;font:900 15px/1.2 Archivo,sans-serif}
-.bolumler p{margin:0;font-size:13px;color:var(--gri)}
-@media (min-width:720px){.bolumler{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bolumler{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.bolumler article{flex:0 0 150px;scroll-snap-align:start}
+.bolumler img{width:100%;aspect-ratio:2/3;object-fit:cover;border:var(--kenar)}
+.bolumler h4{margin:10px 0 2px;font:900 14px/1.2 Archivo,sans-serif}
+.bolumler p{margin:0;font-size:12px;color:var(--gri)}
+@media (min-width:720px){.bolumler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.bolumler article{flex:none}}
 .imza{display:grid;grid-template-columns:1fr;gap:0;margin-top:48px;border:var(--kenar);background:#fff}
 .imza img{width:100%;height:100%;max-height:420px;object-fit:cover}
 .imza div{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:10px}
@@ -282,11 +297,11 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
         <div class="ig3">
           <article class="hafta-kart" data-program="mc" data-id="1NEak8JVj2oxzEi5lJW82UDJ2TSb739Lz">
             <button type="button" class="oynat hafta-oynat" aria-label="Medya ve Çocuk dinle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
-            <div class="hafta-metin"><p class="hafta-alt">Radyo Gençlik · <b class="hafta-bolum">1. bölüm</b> · <span class="hafta-tarih">26 Ekim 2026</span></p><h4>Medya ve Çocuk</h4></div>
+            <div class="hafta-metin"><p class="hafta-alt">Radyo Gençlik · <b class="hafta-bolum">1. bölüm</b> <span class="hafta-tarih">26 Ekim 2026</span></p><h4>Medya ve Çocuk</h4></div>
           </article>
           <article class="hafta-kart" data-program="mgo" data-id="1Uho84smopnEMnYLxlJWptC4oA-KVnp5z">
             <button type="button" class="oynat hafta-oynat" aria-label="Medya: Görünenler ve Ötesi dinle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
-            <div class="hafta-metin"><p class="hafta-alt">Ribat FM · <b class="hafta-bolum">1. bölüm</b> · <span class="hafta-tarih">11 Mart 2026</span></p><h4>Medya: Görünenler ve Ötesi</h4></div>
+            <div class="hafta-metin"><p class="hafta-alt">Ribat FM · <b class="hafta-bolum">1. bölüm</b> <span class="hafta-tarih">11 Mart 2026</span></p><h4>Medya: Görünenler ve Ötesi</h4></div>
           </article>
           <article class="not-kart" id="notlar">
             <button type="button" class="oynat dinle-ac" data-liste="notlar" aria-label="Kısa Kısa İletişim Notları'nı dinle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
@@ -296,11 +311,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
         <div class="hafta-ekran" id="haftaEkran"></div>
         <p class="hafta-not">Her pazartesi iki programdan yeni birer bölüm yayına girer.</p>
       </div>
-      <div class="programlar">
-        <div class="program"><h3>Medya ve Çocuk</h3><span>Radyo Gençlik · 2026 · Hafta içi her gün 16.00</span></div>
-        <div class="program"><h3>Medya: Görünenler ve Ötesi</h3><span>Ribat FM · 2025-2026 · 22 bölüm</span></div>
-        <div class="program"><h3>Repliklerle Terapi</h3><span>Ribat FM · 2025-2026 · 68 bölüm</span></div>
-        <div class="program"><h3>İletişim Meselesi</h3><span>Radyo Gençlik · 2021-2023 · Program dizisi</span></div>
+      <div class="programlar"><span>Programlar</span>
+        <b>Medya ve Çocuk <i>Radyo Gençlik</i></b><b>Medya: Görünenler ve Ötesi <i>Ribat FM · 22 bölüm</i></b><b>Repliklerle Terapi <i>Ribat FM · 68 bölüm</i></b><b>İletişim Meselesi <i>Radyo Gençlik · 2021-2023</i></b>
       </div>
     </div>
   </section>
@@ -343,6 +355,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
       <div>
         <h2 class="basl">Hakkında</h2>
         <p>Doç. Dr. Salih Gürbüz, Necmettin Erbakan Üniversitesi Güzel Sanatlar ve Mimarlık Fakültesi Radyo, Televizyon ve Sinema Bölümü'nün kurucu bölüm başkanıdır. Sosyal Bilimler Enstitüsü'nde Sinema ve Televizyon Tezli Yüksek Lisans Programı'nın anabilim dalı başkanlığını da yürütmektedir. Doktorasını Selçuk Üniversitesi'nde Halkla İlişkiler ve Tanıtım alanında tamamlamış, 2020'de doçent unvanını almıştır.</p>
+        <button type="button" class="devam" aria-expanded="false" aria-controls="hakkindaDevam" data-acik="Daha az göster" data-kapali="Devamını oku">Devamını oku</button>
+        <div id="hakkindaDevam" class="katla" hidden>
         <p>Araştırmalarının merkezinde medyanın anlamı nasıl ürettiği sorusu yer alır. Göstergebilim, eleştirel söylem analizi ve çerçeveleme kuramıyla film, haber ve sosyal medya metinlerini çözümler; kurum imajı, kriz iletişimi ve siyasal iletişim üzerine alan araştırmaları yürütür. Yirmi altı hakemli makalesi, Peter Lang yayınları dahil yirmi kitap bölümü, üç kitabı ve üç editörlü kitabı bulunmaktadır. Danışmanlığını üstlendiği on üç yüksek lisans tezi, sinemadan siyasal iletişime uzanan bir araştırma alanı oluşturur.</p>
         <p>Bilgiyi kürsüyle sınırlamaz. 2004-2005'te <em>Anadolu'nun Sesi</em> dergisinin genel yayın yönetmenliğini yapmış, <em>Hakimiyet</em> ve <em>Milli Gazete</em>'de yazmış, <em>Ribat</em> dergisinde yazmayı sürdürmektedir. Radyo programları, YouTube kanalı ve TÜBİTAK destekli medya okuryazarlığı eğitimlerinden belgesel yapımına uzanan projeleriyle akademik birikimi toplumla buluşturur. Akademiye geçmeden önce on yıl Millî Eğitim Bakanlığında öğretmenlik yapmıştır.</p>
         <dl class="kronoloji">
@@ -356,6 +370,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
         <ul class="alanlar" aria-label="Çalışma alanları">
           <li>Kurum imajı</li><li>Halkla ilişkiler</li><li>Siyasal iletişim</li><li>Sinema kuramları</li><li>Dijital medya</li><li>İletişim psikolojisi</li><li>Eleştirel söylem analizi</li><li>Radyo yayıncılığı</li>
         </ul>
+        </div>
         <p class="tumu"><a href="../ozgecmis.html">Ayrıntılı özgeçmişi görüntüle →</a></p>
       </div>
     </div>
@@ -413,22 +428,23 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   <section id="yazilar">
     <div class="kap">
       <h2 class="basl">Yazılar</h2>
-      <ul class="yazilar">
+      <ul class="yazilar" id="yazilarListe">
         <li><a href="https://share.google/B6qhqrGQXu51xDJY7" target="_blank" rel="noopener"><strong>İletişimde Nezaket ve Konuşma Sanatının Yeri ve Önemi</strong><span>Ribat</span></a></li>
         <li><a href="https://share.google/DqaQHK5pHJyVYgvDv" target="_blank" rel="noopener"><strong>Psikolojinin Işığında İletişim: Kendini Bilmek ve Başkalarıyla Bağ Kurmak</strong><span>Ribat</span></a></li>
         <li><a href="https://share.google/Io7Dp3BWmXLroyBHK" target="_blank" rel="noopener"><strong>İletişim Kendini Bilmektir</strong><span>Ribat</span></a></li>
         <li><a href="https://share.google/imcf1nHIKYBp3oQGc" target="_blank" rel="noopener"><strong>Ramazan ve İletişim Ahlakı</strong><span>Ribat</span></a></li>
         <li><a href="https://share.google/u1z8MuJ1ijwJwLy6j" target="_blank" rel="noopener"><strong>Onaylanma Açlığından Sanal Yalnızlığa: Sosyal Medya Bağımlılığının Anatomisi</strong><span>Ribat</span></a></li>
         <li><a href="https://share.google/uLA6EwyE743SHNJW7" target="_blank" rel="noopener"><strong>Metafizik Bir İletişim Formu Olarak İnsan</strong><span>Ribat</span></a></li>
-        <li><a href="https://share.google/F05h3cWEx2CHmVrcu" target="_blank" rel="noopener"><strong>Hac İbadetinde ve Umrede İletişim Etiği</strong><span>Ribat</span></a></li>
-        <li><a href="https://share.google/n0LrfqTT96MISQGmV" target="_blank" rel="noopener"><strong>İletişim Cihadı: Söz, Anlam ve Modern Çağın Yeni Cephesi</strong><span>Ribat</span></a></li>
-        <li><a href="https://share.google/YtLNx5gzQRBNcoLjt" target="_blank" rel="noopener"><strong>Hissetmeden Anlaşılmaz: İletişimde Empati Ahlakı</strong><span>Ribat</span></a></li>
-        <li><a href="https://share.google/UaHXgbWGaSyOqrSQq" target="_blank" rel="noopener"><strong>Kibir İletişimi Nasıl Hasta Eder?</strong><span>Ribat</span></a></li>
-        <li><a href="https://share.google/xPv0RtDK7RVPHW0fo" target="_blank" rel="noopener"><strong>İnsan Eşittir İletişim</strong><span>Ribat</span></a></li>
-        <li><a href="https://share.google/BWOG7AgDzp9OknOey" target="_blank" rel="noopener"><strong>Takdir, Beğeni ve Gerçek Özgüvenin İletişime Etkisi</strong><span>Ribat</span></a></li>
-        <li><a href="https://share.google/iJmzjSwyMseX10L53" target="_blank" rel="noopener"><strong>İletişim Dışarıda Değil, İçeride Başlar</strong><span>Gönül · Söyleşi · 2026</span></a></li>
-        <li><a href="https://share.google/Bd5XzaihjHG9wsoFN" target="_blank" rel="noopener"><strong>Etkili İletişimin Dinamikleri</strong><span>Gönül · Söyleşi · 2023</span></a></li>
+        <li class="ek" hidden><a href="https://share.google/F05h3cWEx2CHmVrcu" target="_blank" rel="noopener"><strong>Hac İbadetinde ve Umrede İletişim Etiği</strong><span>Ribat</span></a></li>
+        <li class="ek" hidden><a href="https://share.google/n0LrfqTT96MISQGmV" target="_blank" rel="noopener"><strong>İletişim Cihadı: Söz, Anlam ve Modern Çağın Yeni Cephesi</strong><span>Ribat</span></a></li>
+        <li class="ek" hidden><a href="https://share.google/YtLNx5gzQRBNcoLjt" target="_blank" rel="noopener"><strong>Hissetmeden Anlaşılmaz: İletişimde Empati Ahlakı</strong><span>Ribat</span></a></li>
+        <li class="ek" hidden><a href="https://share.google/UaHXgbWGaSyOqrSQq" target="_blank" rel="noopener"><strong>Kibir İletişimi Nasıl Hasta Eder?</strong><span>Ribat</span></a></li>
+        <li class="ek" hidden><a href="https://share.google/xPv0RtDK7RVPHW0fo" target="_blank" rel="noopener"><strong>İnsan Eşittir İletişim</strong><span>Ribat</span></a></li>
+        <li class="ek" hidden><a href="https://share.google/BWOG7AgDzp9OknOey" target="_blank" rel="noopener"><strong>Takdir, Beğeni ve Gerçek Özgüvenin İletişime Etkisi</strong><span>Ribat</span></a></li>
+        <li class="ek" hidden><a href="https://share.google/iJmzjSwyMseX10L53" target="_blank" rel="noopener"><strong>İletişim Dışarıda Değil, İçeride Başlar</strong><span>Gönül · Söyleşi · 2026</span></a></li>
+        <li class="ek" hidden><a href="https://share.google/Bd5XzaihjHG9wsoFN" target="_blank" rel="noopener"><strong>Etkili İletişimin Dinamikleri</strong><span>Gönül · Söyleşi · 2023</span></a></li>
       </ul>
+      <button type="button" class="devam" aria-expanded="false" data-hedef="yazilar" data-acik="Daha az göster" data-kapali="Tüm yazılar (14)">Tüm yazılar (14)</button>
     </div>
   </section>
 
@@ -498,6 +514,16 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   function goster(k){soz.textContent=S[k][0];bol.textContent=S[k][1];}
   goster(i);
   document.getElementById('gunlukBaska').addEventListener('click',function(){i=(i+1)%S.length;soz.style.opacity=0;setTimeout(function(){goster(i);soz.style.opacity=1;},300);});
+})();
+(function(){
+  document.querySelectorAll('.devam').forEach(function(b){
+    b.addEventListener('click',function(){
+      var acik=b.getAttribute('aria-expanded')!=='true',hedef;
+      if(b.dataset.hedef==='yazilar'){document.querySelectorAll('#yazilarListe .ek').forEach(function(li){li.hidden=!acik;});}
+      else{hedef=document.getElementById(b.getAttribute('aria-controls'));hedef.hidden=!acik;}
+      b.setAttribute('aria-expanded',acik);b.textContent=acik?b.dataset.acik:b.dataset.kapali;
+    });
+  });
 })();
 (function(){
   var kutu=document.getElementById('bu-hafta');if(!kutu)return;
