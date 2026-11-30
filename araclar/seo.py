@@ -126,6 +126,8 @@ def blok(ad, b):
         '<meta name="author" content="Salih Gürbüz">',
         '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
         '<meta name="theme-color" content="#1f2a4a">',
+        f'<link rel="manifest" href="{SITE}/manifest.webmanifest">',
+        '<meta name="apple-mobile-web-app-title" content="Salih Gürbüz">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{esc(b["baslik"])}">',
         f'<meta name="twitter:description" content="{esc(b["aciklama"])}">',
