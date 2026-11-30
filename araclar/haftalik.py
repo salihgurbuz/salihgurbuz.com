@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Haftalık radyo yayınını günceller (index.html ve en/index.html).
+"""Haftalık radyo yayınını günceller (index.html, en/index.html ve yeni/index.html).
 Kullanım:
   python3 araclar/haftalik.py mc  <DRIVE_DOSYA_ID> <BOLUM_NO> <GG.AA.YYYY> [KISIM]
   python3 araclar/haftalik.py mgo <DRIVE_DOSYA_ID> <BOLUM_NO> <GG.AA.YYYY> [KISIM]
@@ -12,7 +12,7 @@ AY_TR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Ey
 AY_EN=['January','February','March','April','May','June','July','August','September','October','November','December']
 def youtube(sira):
     kok = pathlib.Path(__file__).resolve().parent.parent
-    for dosya in (kok/'index.html', kok/'en/index.html'):
+    for dosya in (kok/'index.html', kok/'en/index.html', kok/'yeni/index.html'):
         s = dosya.read_text(encoding='utf-8')
         s2, n = re.subn(r'(<iframe id="haftaVideo" data-sira=")\d+(" src="[^"]*?index=)\d+', lambda m: m.group(1)+str(sira)+m.group(2)+str(sira), s)
         if n != 1: sys.exit(f'{dosya.name}: haftanın videosu bulunamadı')
@@ -26,7 +26,7 @@ def main():
     if not re.fullmatch(r'[A-Za-z0-9_-]{20,}', fid): sys.exit('Geçersiz Drive dosya kimliği')
     g,a,y = (int(x) for x in tarih.split('.'))
     kok = pathlib.Path(__file__).resolve().parent.parent
-    for dosya, dil in ((kok/'index.html','tr'),(kok/'en/index.html','en')):
+    for dosya, dil in ((kok/'index.html','tr'),(kok/'en/index.html','en'),(kok/'yeni/index.html','tr')):
         s = dosya.read_text(encoding='utf-8')
         if dil=='tr':
             bolum = f'{int(no)}. bölüm' + (f' · {kisim}. kısım' if kisim else ''); t = f'{g} {AY_TR[a-1]} {y}'
