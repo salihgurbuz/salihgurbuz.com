@@ -129,6 +129,8 @@ section{padding-block:clamp(44px,6vw,72px)}
 .oynatici iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .izle .tumu a,.izle a{color:var(--sari)}
 .yt{display:flex;align-items:center;gap:16px;margin-top:20px;padding:16px;border:2px solid #fff;color:#fff;text-decoration:none}
+
+.not-acik{margin:8px 0 0;font-size:14px;line-height:1.45;color:#d6d6d6}.not-yt{display:inline-block;margin-top:8px;font-weight:700;font-size:14px;color:#8cc0e6;text-decoration:none}.not-yt:hover{color:#fff;text-decoration:underline}.yt{flex-wrap:wrap}.yt img{flex:0 0 100%;width:100%;height:auto;display:block;margin:-16px -16px 4px;max-width:calc(100% + 32px);flex-basis:calc(100% + 32px)}.izle .tumu a{color:#8cc0e6!important}.ed .edler{margin-top:6px;font-size:12.5px;line-height:1.4}
 .yt:hover{background:var(--mavi);color:#fff}
 .yt b{font:900 20px Archivo,sans-serif;text-transform:uppercase}
 
@@ -530,14 +532,14 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
           </article>
           <article class="not-kart" id="notlar">
             <button type="button" class="oynat dinle-ac" data-liste="notlar" aria-label="Kısa Kısa İletişim Notları'nı dinle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
-            <div><p class="hafta-alt">Yeni seri · Birkaç dakikada</p><h4>Kısa Kısa İletişim Notları</h4></div>
+            <div><p class="hafta-alt">Yeni seri · Birkaç dakikada</p><h4>Kısa Kısa İletişim Notları</h4><p class="not-acik">Gündelik hayatın içinden, birkaç dakikada dinlenen iletişim notları.</p><a class="not-yt" href="https://www.youtube.com/watch?v=zifoBXkMUyw&amp;list=PLAXZoJlG6JcE" target="_blank" rel="noopener">YouTube'da aç →</a></div>
           </article>
         </div>
         <div class="hafta-ekran" id="haftaEkran"></div>
         <p class="hafta-not">Her pazartesi iki programdan yeni birer bölüm yayına girer.</p>
       </div>
       <div class="programlar"><span>Programlar</span>
-        <b>Medya ve Çocuk <i>Radyo Gençlik</i></b><b>Medya: Görünenler ve Ötesi <i>Ribat FM · 22 bölüm</i></b><b>Repliklerle Terapi <i>Ribat FM · 68 bölüm</i></b><b>İletişim Meselesi <i>Radyo Gençlik · 2021-2023</i></b>
+        <b>Medya ve Çocuk <i>Radyo Gençlik · Hafta içi 16.00</i></b><b>Medya: Görünenler ve Ötesi <i>Ribat FM · 22 bölüm</i></b><b>Repliklerle Terapi <i>Ribat FM · 68 bölüm</i></b><b>İletişim Meselesi <i>Radyo Gençlik · 2021-2023</i></b>
       </div>
     </div>
   </section>
@@ -549,7 +551,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
       <div class="oynatici">
         <iframe id="haftaVideo" data-sira="1" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLpmNT3Atl_fx6WvcMI9XJkXj-Gzmn7KCg&amp;index=1" title="Salih Gürbüz, İletişim Günlüğü: haftanın kaydı" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
-      <a class="yt" href="https://www.youtube.com/@iletisimgunlugu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><span><b>İletişim Günlüğü</b><br>@iletisimgunlugu · Kanala git</span></a>
+      <p class="tumu"><a href="https://www.youtube.com/playlist?list=PLpmNT3Atl_fx6WvcMI9XJkXj-Gzmn7KCg" target="_blank" rel="noopener">Listenin tamamını YouTube'da aç →</a></p>
+      <a class="yt" href="https://www.youtube.com/@iletisimgunlugu" target="_blank" rel="noopener"><img src="/img/youtube-iletisim-gunlugu.jpg" alt="İletişim Günlüğü YouTube kanalı kapak görseli" width="962" height="256" loading="lazy"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><span><b>İletişim Günlüğü</b><br>@iletisimgunlugu · Kanala git</span></a>
     </div>
   </section>
 
@@ -629,9 +632,9 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 
       <h3 class="alt-baslik">Editörlükler</h3>
       <div class="ig3">
-        <a class="ed" href="https://share.google/hLFPfYiAhShsJnN52" target="_blank" rel="noopener"><img src="/img/kapak-elestirel-yaklasimlar.jpg" alt="Eleştirel Yaklaşımlar ve Analizler kitap kapağı" loading="lazy"><div><p class="ust-yazi">Editörlük · 2025</p><h4>Eleştirel Yaklaşımlar ve Analizler</h4><p>Akademisyen Kitabevi</p></div></a>
+        <a class="ed" href="https://share.google/hLFPfYiAhShsJnN52" target="_blank" rel="noopener"><img src="/img/kapak-elestirel-yaklasimlar.jpg" alt="Eleştirel Yaklaşımlar ve Analizler kitap kapağı" loading="lazy"><div><p class="ust-yazi">Editörlük · 2025</p><h4>Eleştirel Yaklaşımlar ve Analizler</h4><p>Akademisyen Kitabevi</p><p class="edler">Editörler: Salih Gürbüz, Bayram Oğuz Aydın, Enderhan Karakoç</p></div></a>
         <a class="ed" href="https://share.google/h1XvUDgKiWBC1W248" target="_blank" rel="noopener"><img src="/img/kapak-iletisim-ve-sanat.jpg" alt="21. Yüzyılda İletişim ve Sanat kitap kapağı" loading="lazy"><div><p class="ust-yazi">Editörlük · 2021</p><h4>21. Yüzyılda İletişim ve Sanat</h4><p>NEÜ Yayınları</p></div></a>
-        <a class="ed" href="https://share.google/Va419XAlbfiuCXVMk" target="_blank" rel="noopener"><img src="/img/kapak-public-relations.jpg" alt="Public Relations in the Networked Publics kitap kapağı" loading="lazy"><div><p class="ust-yazi">Editörlük · 2019</p><h4 lang="en">Public Relations in the Networked Publics</h4><p>Peter Lang</p></div></a>
+        <a class="ed" href="https://share.google/Va419XAlbfiuCXVMk" target="_blank" rel="noopener"><img src="/img/kapak-public-relations.jpg" alt="Public Relations in the Networked Publics kitap kapağı" loading="lazy"><div><p class="ust-yazi">Editörlük · 2019</p><h4 lang="en">Public Relations in the Networked Publics</h4><p>Peter Lang</p><p class="edler">Editörler: Bayram Oğuz Aydın, Salih Gürbüz, Özlem Duğan</p></div></a>
       </div>
 
       <h3 class="alt-baslik">Kitap bölümleri</h3>
@@ -666,8 +669,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
         <li class="ek" hidden><a href="https://share.google/UaHXgbWGaSyOqrSQq" target="_blank" rel="noopener"><strong>Kibir İletişimi Nasıl Hasta Eder?</strong><span>Ribat</span></a></li>
         <li class="ek" hidden><a href="https://share.google/xPv0RtDK7RVPHW0fo" target="_blank" rel="noopener"><strong>İnsan Eşittir İletişim</strong><span>Ribat</span></a></li>
         <li class="ek" hidden><a href="https://share.google/BWOG7AgDzp9OknOey" target="_blank" rel="noopener"><strong>Takdir, Beğeni ve Gerçek Özgüvenin İletişime Etkisi</strong><span>Ribat</span></a></li>
-        <li class="ek" hidden><a href="https://share.google/iJmzjSwyMseX10L53" target="_blank" rel="noopener"><strong>İletişim Dışarıda Değil, İçeride Başlar</strong><span>Gönül · Söyleşi · 2026</span></a></li>
-        <li class="ek" hidden><a href="https://share.google/Bd5XzaihjHG9wsoFN" target="_blank" rel="noopener"><strong>Etkili İletişimin Dinamikleri</strong><span>Gönül · Söyleşi · 2023</span></a></li>
+        <li class="ek" hidden><a href="https://share.google/iJmzjSwyMseX10L53" target="_blank" rel="noopener"><strong>İletişim Dışarıda Değil, İçeride Başlar</strong><span>Gönül Dergisi · Söyleşi · Şubat 2026</span></a></li>
+        <li class="ek" hidden><a href="https://share.google/Bd5XzaihjHG9wsoFN" target="_blank" rel="noopener"><strong>Etkili İletişimin Dinamikleri</strong><span>Gönül Dergisi · Söyleşi · Şubat 2023</span></a></li>
       </ul>
       <button type="button" class="devam" aria-expanded="false" data-hedef="yazilar" data-acik="Daha az göster" data-kapali="Tüm yazılar (14)">Tüm yazılar (14)</button>
     </div>
