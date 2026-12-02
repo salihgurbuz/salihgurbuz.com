@@ -51,6 +51,8 @@ section{padding-block:clamp(44px,6vw,72px)}
 .menu a{color:var(--siyah);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .menu a:hover{border-bottom-color:var(--mavi)}
 .dil{font:700 13px Inter,sans-serif;letter-spacing:.06em;color:var(--siyah);text-decoration:none;padding:10px 4px}
+.sosyal{display:flex;gap:6px}.sosyal a{display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--siyah);color:var(--siyah);text-decoration:none}.sosyal a:hover{background:var(--mavi);border-color:var(--mavi);color:#fff}
+@media (max-width:420px){.sosyal a{width:38px;height:38px}.ust .kap{gap:10px}}
 .menu-ac{display:none;width:48px;height:48px;place-items:center;border:0;background:var(--siyah);color:#fff;cursor:pointer}
 @media (max-width:999px){
   .menu-ac{display:grid}
@@ -472,6 +474,10 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
         <li><a href="#iletisim">İletişim</a></li>
       </ul>
     </nav>
+    <div class="sosyal">
+      <a href="https://www.instagram.com/dr.salihgurbuz/" target="_blank" rel="noopener" aria-label="Instagram: dr.salihgurbuz" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a>
+      <a href="https://www.youtube.com/@iletisimgunlugu" target="_blank" rel="noopener" aria-label="YouTube: İletişim Günlüğü" title="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a>
+    </div>
     <a class="dil" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
     <button type="button" class="menu-ac" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
   </div>
