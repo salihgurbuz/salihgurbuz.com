@@ -16,6 +16,7 @@ SAME_AS = [
     "https://scholar.google.com/citations?user=hv8YadIAAAAJ",
     "https://www.instagram.com/dr.salihgurbuz/",
     "https://www.youtube.com/@iletisimgunlugu",
+    "https://dergipark.org.tr/tr/pub/@gurbuzsalih",
 ]
 
 def kisi(dil):
@@ -24,6 +25,7 @@ def kisi(dil):
         "@type": "Person",
         "@id": SITE + "/#kisi",
         "name": "Salih Gürbüz",
+        "alternateName": ["Doç. Dr. Salih Gürbüz", "Assoc. Prof. Dr. Salih Gürbüz", "Salih Gurbuz"],
         "honorificPrefix": "Doç. Dr." if tr else "Assoc. Prof. Dr.",
         "givenName": "Salih",
         "familyName": "Gürbüz",
@@ -96,16 +98,16 @@ def grafik(dil, sayfa):
 SAYFALAR = {
     "index.html": dict(dil="tr", sayfa="ana", yol="/",
         baslik="Salih Gürbüz | Bilim insanı, radyocu, yazar",
-        aciklama="Salih Gürbüz: bilim insanı, radyocu ve yazar. İletişim psikolojisi, medya çalışmaları, haftalık radyo yayınları, kitaplar ve İletişim Günlüğü."),
+        aciklama="Doç. Dr. Salih Gürbüz: bilim insanı, radyocu ve yazar. Necmettin Erbakan Üniversitesi; iletişim psikolojisi, medya çalışmaları, haftalık radyo yayınları, kitaplar ve İletişim Günlüğü."),
     "ozgecmis.html": dict(dil="tr", sayfa="cv", yol="/ozgecmis.html",
-        baslik="Özgeçmiş | Salih Gürbüz",
-        aciklama="Salih Gürbüz akademik özgeçmişi: eğitim, görevler, hakemli makaleler, kitap bölümleri, editörlükler, projeler, tez danışmanlıkları ve dersler."),
+        baslik="Özgeçmiş | Doç. Dr. Salih Gürbüz",
+        aciklama="Doç. Dr. Salih Gürbüz akademik özgeçmişi: eğitim, görevler, hakemli makaleler, kitap bölümleri, editörlükler, projeler, tez danışmanlıkları ve dersler."),
     "en/index.html": dict(dil="en", sayfa="ana", yol="/en/",
         baslik="Salih Gürbüz | Scientist, radio broadcaster, writer",
-        aciklama="Salih Gürbüz: scientist, radio broadcaster and writer. Psychology of communication, media studies, weekly radio programmes, books and the Communication Diary."),
+        aciklama="Assoc. Prof. Dr. Salih Gürbüz: scientist, radio broadcaster and writer. Psychology of communication, media studies, weekly radio programmes, books and the Communication Diary."),
     "en/cv.html": dict(dil="en", sayfa="cv", yol="/en/cv.html",
-        baslik="CV | Salih Gürbüz",
-        aciklama="Academic CV of Salih Gürbüz: education, positions, peer-reviewed articles, book chapters, edited volumes, projects, thesis supervision and courses."),
+        baslik="CV | Assoc. Prof. Dr. Salih Gürbüz",
+        aciklama="Academic CV of Assoc. Prof. Dr. Salih Gürbüz: education, positions, peer-reviewed articles, book chapters, edited volumes, projects, thesis supervision and courses."),
 }
 ESLER = {"/": "/en/", "/en/": "/", "/ozgecmis.html": "/en/cv.html", "/en/cv.html": "/ozgecmis.html"}
 
