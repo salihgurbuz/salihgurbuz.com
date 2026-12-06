@@ -66,7 +66,9 @@ section{padding-block:clamp(44px,6vw,72px)}
 .giris{padding-top:clamp(20px,4vw,48px);padding-bottom:0}
 .giris .kap{display:grid;grid-template-columns:1fr;gap:36px}
 .giris h1{font-size:clamp(58px,15vw,128px);line-height:.88;letter-spacing:-.045em;margin:18px 0 0}
-.giris h1 span{color:var(--mavi)}
+.giris h1 span{color:var(--mavi);display:inline-block;padding-top:.13em}
+.giris .alan{margin:18px 0 0;font:900 clamp(24px,5.2vw,38px)/1 Archivo,sans-serif;letter-spacing:-.02em;color:#0d0d0d}.giris .alan span{color:#2b74ab}
+.giris .alan+h1{margin-top:clamp(18px,2.6vw,30px)}
 .ozet{max-width:540px;margin:24px 0 0;font-size:clamp(16px,2vw,18px);line-height:1.6;color:var(--gri)}
 .giris .dugmeler{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .foto{position:relative;min-height:440px;overflow:hidden}
@@ -503,6 +505,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
     <div class="kap">
       <div class="metin">
         <span class="etk">Bilim insanı · Radyocu · Yazar</span>
+        <p class="alan">salihgurbuz<span>.com</span></p>
         <h1 class="basl">Salih<br><span>Gürbüz</span></h1>
         <p class="ozet">Mikrofonun, kürsünün ve kalemin buluştuğu yerde tek bir soru var: İnsan, kendisiyle ve dünyayla nasıl konuşur? Yirmi beş yılı aşkın radyo yayıncılığı, gazetecilikten gelen kalem ve medya araştırmalarındaki akademik birikimle bu sorunun peşinde.</p>
         <div class="dugmeler">
