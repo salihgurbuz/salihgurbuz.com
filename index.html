@@ -44,8 +44,10 @@ section{padding-block:clamp(44px,6vw,72px)}
 .ust{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
 .ust.golge{border-bottom-color:#d9d5ca}
 .ust .kap{display:flex;align-items:center;gap:20px;min-height:76px}
-.marka{margin-right:auto;display:flex;align-items:center;gap:10px;color:var(--siyah);text-decoration:none}.marka:hover{color:var(--siyah)}.marka svg{flex:none;transition:transform .3s}.marka:hover svg{transform:rotate(-8deg)}.marka span{font:900 19px/.9 Archivo,sans-serif;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;overflow:hidden;max-width:0;opacity:0;transform:translateX(-8px);transition:max-width .45s ease,opacity .35s ease,transform .45s ease}
+.marka{margin-right:auto;display:flex;align-items:center;gap:10px;color:var(--siyah);text-decoration:none}.marka:hover{color:var(--siyah)}.marka svg{flex:none;transition:transform .3s}.marka:hover svg{transform:rotate(-8deg)}.marka span{font:900 19px/1.02 Archivo,sans-serif;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;overflow:hidden;max-width:0;opacity:0;transform:translateX(-8px);transition:max-width .45s ease,opacity .35s ease,transform .45s ease}
 .ust.isim .marka span{max-width:160px;opacity:1;transform:none}
+.marka small{display:block;margin-top:5px;font:700 12px/1 Inter,sans-serif;letter-spacing:.01em;text-transform:none;color:#2b74ab}
+@media (max-width:420px){.marka span{font-size:17px}.marka small{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.marka span{transition:none}}
 .menu{display:flex;gap:22px;list-style:none;margin:0;padding:0;font:600 14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .menu a{color:var(--siyah);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
@@ -479,7 +481,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 
 <header class="ust">
   <div class="kap">
-    <a class="marka" href="/" aria-label="Salih Gürbüz ana sayfa"><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><defs><clipPath id="k6r"><rect width="100" height="100" rx="22"/></clipPath></defs><g clip-path="url(#k6r)"><rect width="100" height="100" fill="#2b74ab"/><polygon points="0,0 100,0 100,58 0,70" fill="#0d0d0d"/><text x="50" y="56" text-anchor="middle" style="font-family:Archivo,sans-serif;font-weight:900;font-size:40px;letter-spacing:-3px" fill="#fff">SG</text><g transform="translate(50 76) scale(.3) translate(-50 -50) skewX(-10) translate(9 0)"><path d="M16 42 A34 34 0 0 0 84 42" fill="none" stroke="#ffffff" stroke-width="16"/></g></g></svg><span>Salih<br>Gürbüz</span></a>
+    <a class="marka" href="/" aria-label="Salih Gürbüz ana sayfa"><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><defs><clipPath id="k6r"><rect width="100" height="100" rx="22"/></clipPath></defs><g clip-path="url(#k6r)"><rect width="100" height="100" fill="#2b74ab"/><polygon points="0,0 100,0 100,58 0,70" fill="#0d0d0d"/><text x="50" y="56" text-anchor="middle" style="font-family:Archivo,sans-serif;font-weight:900;font-size:40px;letter-spacing:-3px" fill="#fff">SG</text><g transform="translate(50 76) scale(.3) translate(-50 -50) skewX(-10) translate(9 0)"><path d="M16 42 A34 34 0 0 0 84 42" fill="none" stroke="#ffffff" stroke-width="16"/></g></g></svg><span>Salih<br>Gürbüz<small>salihgurbuz.com</small></span></a>
     <nav aria-label="Bölümler">
       <ul class="menu" id="menu">
         <li><a href="#radyo">Radyo</a></li>
