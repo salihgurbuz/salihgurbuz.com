@@ -249,6 +249,16 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .one-metin h3{margin:4px 0 2px;font:900 clamp(24px,4vw,34px)/1 Archivo,sans-serif;text-transform:uppercase}.one-metin span{font-size:14px;color:#cfcfcf}
 .one-yt{font-weight:700;font-size:14px;color:#8cc0e6;text-decoration:none}.one-yt:hover{color:#fff;text-decoration:underline}
 @media (min-width:1000px){.mini{display:flex;left:auto;right:24px;bottom:24px;width:340px;border:3px solid #2b74ab}body.ses-acik .mini{display:none}}
+.muhur{position:absolute;right:0;top:0;width:clamp(78px,20%,104px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;z-index:3;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.18))}
+.muhur svg{width:100%;height:100%;display:block;animation:don 26s linear infinite}.muhur:hover svg,.muhur:focus-visible svg{animation-play-state:paused}
+@keyframes don{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.muhur svg{animation:none}}
+.kb-perde{position:fixed;inset:0;background:rgba(10,10,10,.72);display:grid;place-items:center;padding:20px;z-index:200}.kb-perde[hidden]{display:none}
+.kb-kart{max-width:620px;max-height:90vh;overflow:auto;background:#fff;border:3px solid #111;box-shadow:12px 12px 0 #2b74ab;padding:30px 28px;position:relative}
+.kb-kart small{font:700 12px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#2b74ab}
+.kb-kart h3{font:900 clamp(28px,5vw,40px)/1 Archivo,sans-serif;text-transform:uppercase;margin:8px 0 16px}
+.kb-kart p{font-size:17px;line-height:1.65;margin:0 0 14px;color:#222}
+.kb-kart .kb-imza{font:900 15px Archivo,sans-serif;letter-spacing:.02em;margin-top:18px;color:#2b74ab}
+.kb-kapat{position:absolute;top:8px;right:10px;width:40px;height:40px;font:700 28px/1 Inter,sans-serif;border:0;background:none;cursor:pointer;color:#111}
 .ses-panel{position:fixed;right:16px;bottom:16px;z-index:40;width:min(420px,calc(100% - 32px));background:var(--siyah);border:2px solid var(--sari);box-shadow:8px 8px 0 var(--mavi)}
 .ses-panel[hidden]{display:none}
 .ses-panel-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;color:#fff;font-size:14px}
@@ -519,6 +529,11 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
         <div class="blok" aria-hidden="true"></div>
         <img src="/img/portre.jpg" alt="Salih Gürbüz" width="614" height="800">
         <p class="onair" aria-hidden="true">YAYINDA</p>
+        <button type="button" class="muhur" id="muhurAc" aria-haspopup="dialog" aria-controls="kisacaBen" aria-label="Kısaca ben: Salih Gürbüz kimdir?"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="hk" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+<circle cx="100" cy="100" r="98" fill="#111"/><circle cx="100" cy="100" r="60" fill="#2b74ab"/>
+<text font-family="Archivo" font-weight="900" font-size="20" fill="#fff"><textPath href="#hk" textLength="482" lengthAdjust="spacing">OTONOM AKIL · KISACA BEN · </textPath></text>
+<text x="100" y="96" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="34" fill="#fff">SG</text>
+<path d="M82 112 q18 16 36 0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg></button>
         <button type="button" class="mikrofon dinle-ac" data-liste="portre"><i><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i>Sesimi dinleyin</button>
       </div>
     </div>
@@ -793,6 +808,14 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   kartlar.forEach(function(k){k.querySelector('.hafta-oynat').addEventListener('click',function(){cal(k);});});
   ekran.addEventListener('contextmenu',function(e){e.preventDefault();});
 })();
+</script>
+<div class="kb-perde" id="kisacaBen" role="dialog" aria-modal="true" aria-labelledby="kbBaslik" hidden><div class="kb-kart"><button type="button" class="kb-kapat" aria-label="Kapat">×</button><small>Salih Gürbüz kimdir?</small><h3 id="kbBaslik">Kısaca ben</h3><p>Tek tipleştirici seküler-modernist dayatmaların ve dini, kültürel endüstrinin bir metası haline getiren yapıların her zaman karşısında, Sadece ve sadece, ferasetle donanmış bir “Müslüman aklı” ile var olmaya çalışıyorum.</p><p>Hakikati kimin söylediğine değil, ne söylendiğine bakarım. Akademik değeri mahalle kavgasına kurban etmem. Ben otonom bir akıl olma çabasındayım. Vesselam.</p><div class="kb-imza">Otonom akıl · salihgurbuz.com</div></div></div>
+<script>
+(function(){var d=document.getElementById('kisacaBen'),ac=document.getElementById('muhurAc'),k=d.querySelector('.kb-kapat');
+function kapat(){d.hidden=true;ac.focus();}
+ac.addEventListener('click',function(){d.hidden=false;k.focus();});
+k.addEventListener('click',kapat);d.addEventListener('click',function(e){if(e.target===d)kapat();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!d.hidden)kapat();});})();
 </script>
 </body>
 </html>
