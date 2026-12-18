@@ -284,6 +284,18 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rp-kitap{background:#111;color:#fff;font:700 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px}
 .rp-baska{min-height:46px;padding:0 20px;border:2px solid #111;background:#fff;color:#111;font:700 14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.rp-baska:hover{background:#111;color:#fff}
 #replik{padding-top:0}
+.gun-dugmeler{display:flex;flex-wrap:wrap;gap:8px}.paylas{display:inline-flex;align-items:center;gap:7px}
+.yarin{margin:18px 0 0;font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#777}.yarin b{color:#2b74ab}
+.rp-baska{min-height:42px;padding:0 14px;font-size:13px}
+.kv-kart{margin:0;padding:clamp(24px,4.5vw,48px);background:#2b74ab;color:#fff}
+.kv-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 18px}.kv-ust span{display:flex;flex-direction:column;line-height:1.1}
+.kv-ust b{font:900 18px Archivo,sans-serif;text-transform:uppercase}.kv-ust small{font:700 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#cfe3f3;margin-top:3px}.kv-ust time{font:600 13px Inter,sans-serif;color:#cfe3f3}
+.kv-ad{margin:0;font:900 clamp(34px,6vw,64px)/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.02em;transition:opacity .3s}
+.kv-metin{margin:16px 0 0;font:500 clamp(18px,2.2vw,22px)/1.55 Inter,sans-serif;max-width:820px;transition:opacity .3s}
+.kv-kaynak{margin:14px 0 0;font-size:14px;color:#cfe3f3}.kv-kaynak a{color:#fff}
+.kv-kart .yarin{color:#cfe3f3}.kv-kart .yarin b{color:#fff}
+.kv-alt{margin-top:22px}.kv-btn{min-height:42px;padding:0 14px;border:2px solid #fff;background:transparent;color:#fff;font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.kv-btn:hover{background:#fff;color:#2b74ab}
+#kavram{padding-top:0}
 .ses-panel{position:fixed;right:16px;bottom:16px;z-index:40;width:min(420px,calc(100% - 32px));background:var(--siyah);border:2px solid var(--sari);box-shadow:8px 8px 0 var(--mavi)}
 .ses-panel[hidden]{display:none}
 .ses-panel-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;color:#fff;font-size:14px}
@@ -649,7 +661,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
       <figure class="gunluk-kart">
         <p class="gunluk-ust"><span class="etk" id="gunluk-baslik">İletişim Günlüğü · Günün cümlesi</span><time id="gunlukTarih"></time></p>
         <blockquote class="gunluk-soz" id="gunlukSoz">Her yolculuk bir soruyla başlar.</blockquote>
-        <figcaption class="gunluk-kaynak"><span><a href="#kitaplar"><i>İletişimin Psikolojisi</i></a> (2025) · <span id="gunlukBolum">Önsöz</span></span><button type="button" class="gunluk-baska" id="gunlukBaska">Bir cümle daha</button></figcaption>
+        <figcaption class="gunluk-kaynak"><span><a href="#kitaplar"><i>İletişimin Psikolojisi</i></a> (2025) · <span id="gunlukBolum">Önsöz</span></span><span class="gun-dugmeler"><button type="button" class="gunluk-baska paylas" data-kart="cumle"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Paylaş</button><button type="button" class="gunluk-baska" id="gunlukBaska">Bir cümle daha</button></span></figcaption>
       </figure>
     </div>
   </section>
@@ -661,7 +673,20 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
         <blockquote class="rp-soz" id="rpSoz"></blockquote>
         <p class="rp-film" id="rpFilm"></p>
         <p class="rp-kanca" id="rpKanca"></p>
-        <figcaption class="rp-alt"><span class="rp-kitap">Kitabı yakında</span><button type="button" class="rp-baska" id="rpBaska">Bir replik daha</button></figcaption>
+        <p class="yarin" id="rpYarin"></p>
+        <figcaption class="rp-alt"><span class="rp-kitap">Kitabı yakında</span><span class="gun-dugmeler"><button type="button" class="rp-baska" id="rpDun">← Dün</button><button type="button" class="rp-baska paylas" data-kart="replik"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Paylaş</button><button type="button" class="rp-baska" id="rpBaska">Bir replik daha</button></span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="kavram" aria-labelledby="kavram-baslik">
+    <div class="kap">
+      <figure class="kv-kart">
+        <p class="kv-ust"><span><b id="kavram-baslik">Günün Kavramı</b><small>İletişim sözlüğü</small></span><time id="kvTarih"></time></p>
+        <h3 class="kv-ad" id="kvAd"></h3>
+        <blockquote class="kv-metin" id="kvMetin"></blockquote>
+        <p class="kv-kaynak"><a href="#kitaplar"><i>İletişimin Psikolojisi</i></a> (2025)</p>
+        <p class="yarin" id="kvYarin"></p>
+        <figcaption class="kv-alt"><span class="gun-dugmeler"><button type="button" class="kv-btn" id="kvDun">← Dün</button><button type="button" class="kv-btn paylas" data-kart="kavram"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Paylaş</button><button type="button" class="kv-btn" id="kvBaska">Bir kavram daha</button></span></figcaption>
       </figure>
     </div>
   </section>
@@ -877,13 +902,60 @@ var x0=null;d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;
 })();
 </script>
 <script>
-(function(){var R=[{"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "Bu sayfayı yırttığınız gibi hayatınızdaki tüm dogmaları da yırtıp atın çocuklar. Ve sadece kendi sesinizi bulun.", "k": "Kendi ön sözünüzü yazın, kendinizi yeniden yazın."}, {"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "İçinizdeki o barbarın çığlığını duymak istiyorum.", "k": "Haykırmak da bir dildir."}, {"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "Babam bana izin vermeyecek, bütün hayatımı planlamış, beni dinlemiyor bile.", "k": "Bir çocuğu anne baba dinlemeyecekse, öğretmen dinlemeyecekse kim dinleyecek?"}, {"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "Ölü Ozanlar Derneği, hayatın iliğini sonuna kadar emmeye adanmıştır.", "k": "Buna teslim olmayın. Kalıplarınızı kırın."}, {"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "Şiir, güzellik, romantizm, aşk; bunlar uğruna hayatta kaldığımız şeylerdir.", "k": "Filmlerin uyuttuğu değil, filmlerle uyananlardan olmak dileğiyle."}, {"f": "Umudunu Kaybetme", "y": 2006, "r": "Birinin sana ‘bir şey yapamazsın’ demesine izin verme. Hatta benim bile.", "k": "Umudunuzu kaybetmeyin."}, {"f": "Şahsiyet", "y": 2018, "r": "İnsanlar dinlemiyor birbirini. Cümleyi bitirmeden otomatik cevap. Her şey otomatik.", "k": "Duymak mı, dinlemek mi?"}, {"f": "Kış Uykusu", "y": 2014, "r": "Yeri geldiğinde bu erdemlerinle insanı boğan, ezen, küçük düşüren, aşağılayan bir hava taşıyorsun.", "k": "Güven varsa iletişim vardır."}, {"f": "Garip Bir Koleksiyoncu", "y": null, "r": "Burada haksızlık olmaz doktor.", "k": "Bu cümle, bütün bölümün özeti belki de."}, {"f": "Garip Bir Koleksiyoncu", "y": null, "r": "Bu yolculukta beş dakika bile olsa hazırlanmana müsaade edilmez.", "k": "Odun taşıyıcılar."}];
-var b=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));b.setHours(0,0,0,0);
-var g=Math.floor((b-new Date(2026,11,18))/864e5),i=((g%R.length)+R.length)%R.length;
-var ay=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-document.getElementById('rpTarih').textContent=b.getDate()+' '+ay[b.getMonth()]+' '+b.getFullYear();
-function goster(n){var x=R[n],s=document.getElementById('rpSoz');s.style.opacity=0;setTimeout(function(){s.textContent=x.r;document.getElementById('rpFilm').textContent=x.f+(x.y?' ('+x.y+')':'');document.getElementById('rpKanca').textContent=x.k;s.style.opacity=1;},150);}
-goster(i);document.getElementById('rpBaska').addEventListener('click',function(){i=(i+1)%R.length;goster(i);});})();
+(function(){
+var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+var bugun=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));bugun.setHours(0,0,0,0);
+function tarih(o){var d=new Date(bugun);d.setDate(d.getDate()+o);return d.getDate()+' '+AY[d.getMonth()]+' '+d.getFullYear();}
+window.GUNLUK={};
+function kur(ad,L,bas,ciz,yarinAd,ids){
+ var g=Math.floor((bugun-bas)/864e5),N=L.length,b=((g%N)+N)%N,i=b,ofs=0;
+ var tE=document.getElementById(ids.tarih),dun=document.getElementById(ids.dun),yE=document.getElementById(ids.yarin);
+ function yaz(){ciz(L[i]);tE.textContent=ofs===-1?'Dün · '+tarih(-1):tarih(0);dun.textContent=ofs===-1?'Bugüne dön':'← Dün';
+  yE.innerHTML=ofs===0&&i===b?'Yarın: <b>'+yarinAd(L[(b+1)%N])+'</b>':'';GUNLUK[ad]=L[i];}
+ function gec(n,o){var el=document.getElementById(ids.solan);el.style.opacity=0;setTimeout(function(){i=n;ofs=o;yaz();el.style.opacity=1;},150);}
+ yaz();
+ dun.addEventListener('click',function(){gec(ofs===-1?b:(b-1+N)%N,ofs===-1?0:-1);});
+ document.getElementById(ids.baska).addEventListener('click',function(){gec((i+1)%N,1);});
+}
+var R=[{"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "Bu sayfayı yırttığınız gibi hayatınızdaki tüm dogmaları da yırtıp atın çocuklar. Ve sadece kendi sesinizi bulun.", "k": "Kendi ön sözünüzü yazın, kendinizi yeniden yazın."}, {"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "İçinizdeki o barbarın çığlığını duymak istiyorum.", "k": "Haykırmak da bir dildir."}, {"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "Babam bana izin vermeyecek, bütün hayatımı planlamış, beni dinlemiyor bile.", "k": "Bir çocuğu anne baba dinlemeyecekse, öğretmen dinlemeyecekse kim dinleyecek?"}, {"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "Ölü Ozanlar Derneği, hayatın iliğini sonuna kadar emmeye adanmıştır.", "k": "Buna teslim olmayın. Kalıplarınızı kırın."}, {"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "Şiir, güzellik, romantizm, aşk; bunlar uğruna hayatta kaldığımız şeylerdir.", "k": "Filmlerin uyuttuğu değil, filmlerle uyananlardan olmak dileğiyle."}, {"f": "Umudunu Kaybetme", "y": 2006, "r": "Birinin sana ‘bir şey yapamazsın’ demesine izin verme. Hatta benim bile.", "k": "Umudunuzu kaybetmeyin."}, {"f": "Şahsiyet", "y": 2018, "r": "İnsanlar dinlemiyor birbirini. Cümleyi bitirmeden otomatik cevap. Her şey otomatik.", "k": "Duymak mı, dinlemek mi?"}, {"f": "Kış Uykusu", "y": 2014, "r": "Yeri geldiğinde bu erdemlerinle insanı boğan, ezen, küçük düşüren, aşağılayan bir hava taşıyorsun.", "k": "Güven varsa iletişim vardır."}, {"f": "Garip Bir Koleksiyoncu", "y": null, "r": "Burada haksızlık olmaz doktor.", "k": "Bu cümle, bütün bölümün özeti belki de."}, {"f": "Garip Bir Koleksiyoncu", "y": null, "r": "Bu yolculukta beş dakika bile olsa hazırlanmana müsaade edilmez.", "k": "Odun taşıyıcılar."}],K=[{"a": "Paylaşmak", "t": "Paylaşmak, sadece maddi unsurların değil, aynı zamanda duygusal ve düşünsel değerlerin de bölüşülmesini ifade eder. Tıpkı ekmeğin bölüşülmesi gibi, iletişim de bireyler arasında doygunluk, mutluluk ve huzur yaratır."}, {"a": "Empati", "t": "Empati, karşımızdakini anlamayı ve duygularını paylaşmayı ifade eder. Empatiyi iltifat ile karıştırmayın. Empati bir motivasyon konuşması da değildir."}, {"a": "Dil sofrası", "t": "Dil bir sofradır. Bu sofraya tatlı da, acı da konulur. Dil sofrasının adabını bilmediğimizde ise döküp, saçarız."}, {"a": "Etkin dinleme", "t": "Etkin dinleme, tüm dikkatimizle karşımızdakini duymak demektir."}, {"a": "Medya okuryazarlığı", "t": "Medya okuryazarı olmak demek, her metne şüpheyle yaklaşmak demektir."}, {"a": "Pay etmek", "t": "Pay etme kavramı adaleti ön plana çıkarır; iletişimde adil olmak, ayrışma ve çatışmaların önüne geçerek toplumsal uyumu destekler."}, {"a": "Olgunluk", "t": "Olgunluk, neyi, nerede ve nasıl söyleyeceğimizi bilme yeteneğidir."}, {"a": "Eylem dili", "t": "Eylem dili ile çocuklarınızı harekete geçirin. Çocuğu hem eğiten hem de çocuğa öğreten bir dildir."}, {"a": "Saygı", "t": "Saygı, hem kendine hem de muhataba duyulmalı, “ben” yerine “biz” bilinciyle hareket edilmelidir."}, {"a": "Nefs", "t": "Nefsin tat alma, arzu etme ve kendini merkeze koyma eğilimleri, iletişimi bencilce amaçlara hizmet ettirebilir, yanlış anlaşılmalara, çatışmalara ve hatta manipülasyona yol açabilir."}, {"a": "Doğallık", "t": "Doğallık, sanal dünyanın yapaylığından uzak durmayı gerektirir."}];
+kur('replik',R,new Date(2026,11,18),function(x){document.getElementById('rpSoz').textContent=x.r;document.getElementById('rpFilm').textContent=x.f+(x.y?' ('+x.y+')':'');document.getElementById('rpKanca').textContent=x.k;},function(x){return x.f;},{tarih:'rpTarih',dun:'rpDun',yarin:'rpYarin',baska:'rpBaska',solan:'rpSoz'});
+kur('kavram',K,new Date(2026,11,18),function(x){document.getElementById('kvAd').textContent=x.a;document.getElementById('kvMetin').textContent=x.t;},function(x){return x.a;},{tarih:'kvTarih',dun:'kvDun',yarin:'kvYarin',baska:'kvBaska',solan:'kvMetin'});
+// Hikâye görseli
+function satirla(c,t,w){var k=t.split(' '),S=[],l='';k.forEach(function(x){var d=l?l+' '+x:x;if(c.measureText(d).width>w&&l){S.push(l);l=x;}else l=d;});if(l)S.push(l);return S;}
+function hikaye(o){
+ var c=document.createElement('canvas');c.width=1080;c.height=1920;var x=c.getContext('2d');
+ x.fillStyle=o.zemin;x.fillRect(0,0,1080,1920);
+ x.fillStyle=o.renk2;x.font='700 40px Inter';x.fillText(o.etiket.toLocaleUpperCase('tr-TR'),90,200);
+ x.fillStyle='#2b74ab';x.fillRect(90,232,180,14);
+ var P=[];function ekle(font,renk,metin,w,lh,bosluk,cubuk){x.font=font;P.push({font:font,renk:renk,L:satirla(x,metin,w),lh:lh,b:bosluk||0,c:cubuk});}
+ if(o.baslik)ekle('900 120px Archivo',o.renk,o.baslik.toLocaleUpperCase('tr-TR'),900,125,0);
+ var f=o.buyuk?78:62,fnt=(o.buyuk?'900 ':'500 ')+f+'px '+(o.buyuk?'Archivo':'Inter');x.font=fnt;
+ if(satirla(x,o.metin,900).length>11){f=Math.round(f*0.82);fnt=(o.buyuk?'900 ':'500 ')+f+'px '+(o.buyuk?'Archivo':'Inter');}
+ ekle(fnt,o.renk,o.metin,900,f*1.25,o.baslik?40:0);
+ if(o.alt)ekle('700 42px Inter',o.renk2,o.alt,900,56,46);
+ if(o.kanca)ekle('600 48px Inter','#2b74ab',o.kanca,860,62,44,true);
+ var H=0;P.forEach(function(p){H+=p.b+p.L.length*p.lh;});
+ var y=Math.max(330,Math.round((300+1660-H)/2));
+ P.forEach(function(p){y+=p.b;x.font=p.font;x.fillStyle=p.renk;var y0=y;
+  p.L.forEach(function(s){x.fillText(s,p.c?124:90,y+p.lh*0.8);y+=p.lh;});
+  if(p.c){x.fillStyle='#2b74ab';x.fillRect(90,y0+8,10,y-y0-8);}});
+ x.fillStyle='#2b74ab';x.fillRect(0,1660,1080,260);
+ x.fillStyle='#fff';x.font='900 80px Archivo';x.fillText('salihgurbuz.com',90,1795);
+ x.font='700 34px Inter';x.fillText('BİLİM İNSANI · RADYOCU · YAZAR',90,1855);
+ return c;}
+function paylas(tur){
+ var o;
+ if(tur==='cumle')o={etiket:'Günün Cümlesi',metin:'“'+document.getElementById('gunlukSoz').textContent+'”',alt:'İletişimin Psikolojisi',buyuk:true,zemin:'#0d0d0d',renk:'#fff',renk2:'#8cc0e6'};
+ if(tur==='replik'){var r=GUNLUK.replik;o={etiket:'Günün Repliği · Repliklerle Terapi',metin:'“'+r.r+'”',alt:'— '+r.f+(r.y?' ('+r.y+')':''),kanca:r.k,buyuk:true,zemin:'#fff',renk:'#111',renk2:'#111'};}
+ if(tur==='kavram'){var k=GUNLUK.kavram;o={etiket:'Günün Kavramı · İletişim sözlüğü',baslik:k.a,metin:k.t,alt:'İletişimin Psikolojisi',zemin:'#2b74ab',renk:'#fff',renk2:'#cfe3f3'};}
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
+  var c=hikaye(o);c.toBlob(function(bl){var ad='salihgurbuz-'+tur+'.png',f;
+   try{f=new File([bl],ad,{type:'image/png'});}catch(e){}
+   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:o.etiket,text:'salihgurbuz.com'}).catch(function(){});}
+   else{var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=ad;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},2000);}
+  },'image/png');});}
+document.querySelectorAll('.paylas').forEach(function(b){b.addEventListener('click',function(){paylas(b.dataset.kart);});});
+})();
 </script>
 </body>
 </html>
