@@ -271,6 +271,19 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .isik p{margin:14px 0 0;color:#fff;font:700 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center}
 .isik button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;font:700 34px/1 Inter,sans-serif;width:52px;height:52px}
 .isik .ik{top:8px;right:8px}.isik .io{left:4px;top:50%;transform:translateY(-50%)}.isik .is{right:4px;top:50%;transform:translateY(-50%)}
+.rp-kart{margin:0;padding:clamp(24px,4.5vw,48px);background:#fff;border:3px solid #111;box-shadow:10px 10px 0 #2b74ab;position:relative}
+.rp-ust{display:flex;align-items:center;gap:12px;margin:0 0 20px}.rt-logo{width:44px;height:44px;flex:none}
+.rp-ust span{display:flex;flex-direction:column;line-height:1.1}.rp-ust b{font:900 18px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.rp-ust small{font:700 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#2b74ab;margin-top:3px}
+.rp-ust time{margin-left:auto;font:600 13px Inter,sans-serif;color:#666}
+.rp-soz{margin:0;font:900 clamp(24px,3.8vw,40px)/1.16 Archivo,sans-serif;letter-spacing:-.015em;color:#111;transition:opacity .3s}
+.rp-soz::before{content:"“"}.rp-soz::after{content:"”"}
+.rp-film{margin:14px 0 0;font:700 14px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#111}.rp-film::before{content:"— "}
+.rp-kanca{margin:22px 0 0;padding-left:14px;border-left:4px solid #2b74ab;font:600 italic 18px/1.45 Inter,sans-serif;color:#2b74ab}
+.rp-alt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
+.rp-kitap{background:#111;color:#fff;font:700 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px}
+.rp-baska{min-height:46px;padding:0 20px;border:2px solid #111;background:#fff;color:#111;font:700 14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.rp-baska:hover{background:#111;color:#fff}
+#replik{padding-top:0}
 .ses-panel{position:fixed;right:16px;bottom:16px;z-index:40;width:min(420px,calc(100% - 32px));background:var(--siyah);border:2px solid var(--sari);box-shadow:8px 8px 0 var(--mavi)}
 .ses-panel[hidden]{display:none}
 .ses-panel-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;color:#fff;font-size:14px}
@@ -641,6 +654,17 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
     </div>
   </section>
 
+  <section id="replik" aria-labelledby="replik-baslik">
+    <div class="kap">
+      <figure class="rp-kart">
+        <p class="rp-ust"><svg class="rt-logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="9" fill="#111"/><g fill="#fff"><rect x="7" y="6" width="5" height="4" rx="1"/><rect x="16" y="6" width="5" height="4" rx="1"/><rect x="27" y="6" width="5" height="4" rx="1"/><rect x="36" y="6" width="5" height="4" rx="1"/><rect x="7" y="38" width="5" height="4" rx="1"/><rect x="16" y="38" width="5" height="4" rx="1"/><rect x="27" y="38" width="5" height="4" rx="1"/><rect x="36" y="38" width="5" height="4" rx="1"/></g><text x="24" y="44" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="44" fill="#2b74ab">“</text></svg><span><b id="replik-baslik">Günün Repliği</b><small>Repliklerle Terapi</small></span><time id="rpTarih"></time></p>
+        <blockquote class="rp-soz" id="rpSoz"></blockquote>
+        <p class="rp-film" id="rpFilm"></p>
+        <p class="rp-kanca" id="rpKanca"></p>
+        <figcaption class="rp-alt"><span class="rp-kitap">Kitabı yakında</span><button type="button" class="rp-baska" id="rpBaska">Bir replik daha</button></figcaption>
+      </figure>
+    </div>
+  </section>
   <section class="hakkinda" id="hakkinda">
     <div class="kap">
       <div class="hakkinda-foto"><img src="/img/foto-sinema.jpg" alt="Salih Gürbüz sinema salonunda" loading="lazy" style="object-position:18% center"></div>
@@ -851,6 +875,15 @@ d.addEventListener('click',function(e){if(e.target===d)kapat();});
 document.addEventListener('keydown',function(e){if(d.hidden)return;if(e.key==='Escape')kapat();if(e.key==='ArrowLeft')goster(i-1);if(e.key==='ArrowRight')goster(i+1);});
 var x0=null;d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});d.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)goster(i+(dx<0?1:-1));x0=null;});
 })();
+</script>
+<script>
+(function(){var R=[{"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "Bu sayfayı yırttığınız gibi hayatınızdaki tüm dogmaları da yırtıp atın çocuklar. Ve sadece kendi sesinizi bulun.", "k": "Kendi ön sözünüzü yazın, kendinizi yeniden yazın."}, {"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "İçinizdeki o barbarın çığlığını duymak istiyorum.", "k": "Haykırmak da bir dildir."}, {"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "Babam bana izin vermeyecek, bütün hayatımı planlamış, beni dinlemiyor bile.", "k": "Bir çocuğu anne baba dinlemeyecekse, öğretmen dinlemeyecekse kim dinleyecek?"}, {"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "Ölü Ozanlar Derneği, hayatın iliğini sonuna kadar emmeye adanmıştır.", "k": "Buna teslim olmayın. Kalıplarınızı kırın."}, {"f": "Ölü Ozanlar Derneği", "y": 1989, "r": "Şiir, güzellik, romantizm, aşk; bunlar uğruna hayatta kaldığımız şeylerdir.", "k": "Filmlerin uyuttuğu değil, filmlerle uyananlardan olmak dileğiyle."}, {"f": "Umudunu Kaybetme", "y": 2006, "r": "Birinin sana ‘bir şey yapamazsın’ demesine izin verme. Hatta benim bile.", "k": "Umudunuzu kaybetmeyin."}, {"f": "Şahsiyet", "y": 2018, "r": "İnsanlar dinlemiyor birbirini. Cümleyi bitirmeden otomatik cevap. Her şey otomatik.", "k": "Duymak mı, dinlemek mi?"}, {"f": "Kış Uykusu", "y": 2014, "r": "Yeri geldiğinde bu erdemlerinle insanı boğan, ezen, küçük düşüren, aşağılayan bir hava taşıyorsun.", "k": "Güven varsa iletişim vardır."}, {"f": "Garip Bir Koleksiyoncu", "y": null, "r": "Burada haksızlık olmaz doktor.", "k": "Bu cümle, bütün bölümün özeti belki de."}, {"f": "Garip Bir Koleksiyoncu", "y": null, "r": "Bu yolculukta beş dakika bile olsa hazırlanmana müsaade edilmez.", "k": "Odun taşıyıcılar."}];
+var b=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));b.setHours(0,0,0,0);
+var g=Math.floor((b-new Date(2026,11,21))/864e5),i=((g%R.length)+R.length)%R.length;
+var ay=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+document.getElementById('rpTarih').textContent=b.getDate()+' '+ay[b.getMonth()]+' '+b.getFullYear();
+function goster(n){var x=R[n],s=document.getElementById('rpSoz');s.style.opacity=0;setTimeout(function(){s.textContent=x.r;document.getElementById('rpFilm').textContent=x.f+(x.y?' ('+x.y+')':'');document.getElementById('rpKanca').textContent=x.k;s.style.opacity=1;},150);}
+goster(i);document.getElementById('rpBaska').addEventListener('click',function(){i=(i+1)%R.length;goster(i);});})();
 </script>
 </body>
 </html>
