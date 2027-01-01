@@ -134,6 +134,32 @@ MIKROFON = ('<span class="obje mik" aria-hidden="true"><svg viewBox="0 0 50 110"
 
 CERCEVE = '<span class="obje cerceve" aria-hidden="true"><span><img src="/img/portre.jpg" alt="" loading="lazy"></span></span>'
 
+ODA_UST = ('<span class="pano p1" aria-hidden="true"></span><span class="pano p2" aria-hidden="true"></span>'
+           '<span class="tablo" aria-hidden="true"><span></span></span>'
+           '<span class="aplik" aria-hidden="true"><svg viewBox="0 0 40 120"><rect x="16" y="52" width="8" height="40" rx="3" fill="#b08a3e"/>'
+           '<rect x="12" y="88" width="16" height="8" rx="2" fill="#8d6b2c"/><path d="M8 8h24v44H8z" fill="rgba(255,248,225,.9)"/>'
+           '<path d="M8 8h24v44H8z" fill="none" stroke="#b08a3e" stroke-width="2"/><rect x="18" y="2" width="4" height="8" fill="#b08a3e"/></svg></span>'
+           '<span class="pampas" aria-hidden="true"><svg viewBox="0 0 120 260"><g stroke="#8a7a5c" stroke-width="1.5" fill="none">'
+           '<path d="M60 170 C58 120 40 70 22 30"/><path d="M60 170 C62 110 70 60 66 14"/><path d="M60 170 C64 120 86 76 104 44"/><path d="M60 170 C56 130 44 100 30 86"/></g>'
+           '<filter id="tuy"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3"/><feDisplacementMap in="SourceGraphic" scale="9"/><feGaussianBlur stdDeviation=".6"/></filter>'
+           '<g fill="#eadcc0" opacity=".95" filter="url(#tuy)"><ellipse cx="24" cy="36" rx="12" ry="28" transform="rotate(-28 24 36)"/><ellipse cx="66" cy="22" rx="12" ry="30"/>'
+           '<ellipse cx="100" cy="50" rx="11" ry="27" transform="rotate(30 100 50)"/><ellipse cx="32" cy="88" rx="9" ry="20" transform="rotate(-40 32 88)"/></g>'
+           '<path d="M38 168 C30 200 34 244 46 256 H74 C86 244 90 200 82 168 Z" fill="#b48a62"/><path d="M40 168h40v8H40z" fill="#9a7250"/>'
+           '<path d="M46 256 C40 232 40 200 46 176" stroke="rgba(255,255,255,.25)" stroke-width="4" fill="none"/></svg></span>')
+KURE = ('<span class="obje kure" aria-hidden="true"><svg viewBox="0 0 80 110"><defs><radialGradient id="kg" cx=".38" cy=".35" r=".7">'
+        '<stop offset="0" stop-color="#e9d8a8"/><stop offset=".6" stop-color="#b8965a"/><stop offset="1" stop-color="#6e5228"/></radialGradient></defs>'
+        '<circle cx="40" cy="44" r="30" fill="url(#kg)"/><g fill="#7a6a3e" opacity=".75"><path d="M22 34c6-8 14-6 16 0s-6 10-10 14-8-2-6-14z"/>'
+        '<path d="M46 26c8 0 14 6 12 12s-8 4-10 10-8 6-8-2 0-20 6-20z"/><path d="M48 58c4 2 6 6 2 10s-8 0-6-4 0-8 4-6z"/></g>'
+        '<path d="M40 14a30 30 0 0 1 0 60" fill="none" stroke="#8a6a2c" stroke-width="3" transform="rotate(-20 40 44)"/>'
+        '<path d="M40 74v18" stroke="#6e5228" stroke-width="4"/><path d="M22 100c4-8 32-8 36 0z" fill="#5e4420"/><path d="M20 100h40v4H20z" fill="#4a3418"/></svg></span>')
+SAAT = ('<span class="obje saat" aria-hidden="true"><svg viewBox="0 0 80 90"><rect x="6" y="8" width="68" height="74" rx="4" fill="#c9a55c"/>'
+        '<rect x="10" y="12" width="60" height="66" rx="3" fill="rgba(255,255,255,.35)"/><circle cx="40" cy="45" r="24" fill="#f7f3ea" stroke="#b08a3e" stroke-width="2"/>'
+        '<g stroke="#333" stroke-width="1.5"><path d="M40 24v4M40 62v4M19 45h4M57 45h4"/></g><path d="M40 45V32" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>'
+        '<path d="M40 45l11 6" stroke="#222" stroke-width="2" stroke-linecap="round"/><circle cx="40" cy="45" r="2" fill="#222"/></svg></span>')
+ODA_ALT = '<div class="zemin" aria-hidden="true"><span class="hali"></span></div>'
+DOLAP_ALT = ('<div class="dolap-alt" aria-hidden="true"><span class="kapak"><i></i></span><span class="kapak"><i></i></span></div>'
+             '<span class="ayak a1" aria-hidden="true"></span><span class="ayak a2" aria-hidden="true"></span>')
+
 
 def uret():
     kitaplar = veri()
@@ -166,8 +192,8 @@ def uret():
                 f' data-kapak="{"/" + yol if yol else ""}" aria-label="{e(kisa)} ({k["yil"]}): bölümümü göster">'
                 f'<span class="sirt-ic"><span class="sirt-ad"{lang}>{e(kk or kisa)}</span><span class="sirt-amb">{e(amblem(k["yayinevi"]))}</span></span></button>')
             continue
-        if len(parca) == 11:
-            parca.append(MIKROFON + CERCEVE + '<span class="raf-kir" aria-hidden="true"></span>')
+        if len(parca) == 7:
+            parca.append(MIKROFON + CERCEVE)
         egik = ' egik' if k['kitap'].startswith(EGIK) else ''
         parca.append(
             f'<button type="button" class="sirt v{tur}{egik}" style="--r:{rk};--y:{yazi};--g:{gen}px;--b:{boy}%"'
@@ -178,7 +204,7 @@ def uret():
     return ('<!--RAF-BASLA-->\n'
             f'      <h3 class="alt-baslik">Bölüm yazdığım kitaplar</h3>\n'
             f'      <p class="raf-not">{len(kitaplar)} kitap. Bir kitabın sırtına dokunun, bölümüm açılsın.</p>\n'
-            '      <div class="dolap"><div class="kitaplik" id="kitaplik">' + ''.join(parca) + '<span class="dayak" aria-hidden="true"></span><span class="yigin">' + ''.join(yigin) + '</span>' + SAKSI + '</div></div>\n'
+            '      <div class="oda">' + ODA_UST + '<div class="govde"><div class="dolap"><div class="kitaplik" id="kitaplik">' + ''.join(parca) + '<span class="dayak" aria-hidden="true"></span><span class="yigin">' + ''.join(yigin) + '</span>' + SAKSI + KURE + SAAT + '</div></div>' + DOLAP_ALT + '</div>' + ODA_ALT + '</div>\n'
             '      <!--RAF-BITIR-->')
 
 
