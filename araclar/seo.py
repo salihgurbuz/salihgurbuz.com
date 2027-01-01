@@ -89,6 +89,11 @@ def grafik(dil, sayfa):
             oge.append({"@type": "Book", "name": ad, "author": {"@id": SITE + "/#kisi"},
                         "publisher": {"@type": "Organization", "name": yayinevi},
                         "datePublished": yil, "inLanguage": "tr"})
+        oge.append({"@type": "Book", "name": "Yapay Zekâ Çağında Medya Ekosistemi: Temsil, Üretim ve Dönüşüm",
+                    "editor": [{"@id": SITE + "/#kisi"}, {"@type": "Person", "name": "Bayram Oğuz Aydın"},
+                               {"@type": "Person", "name": "Enderhan Karakoç"}],
+                    "publisher": {"@type": "Organization", "name": "Palet Yayınları"},
+                    "isbn": "978-625-8882-71-1", "inLanguage": "tr"})
         for ad, kanal in PROGRAMLAR:
             oge.append({"@type": "RadioSeries", "name": ad, "inLanguage": "tr",
                         "actor": {"@id": SITE + "/#kisi"},
