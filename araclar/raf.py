@@ -62,6 +62,33 @@ def amblem(y):
     return ''
 
 
+# cilt sırtındaki etiket adları (kitabın başıyla eşleşir)
+ETIKET = [('News Consumption', 'News Consumption'), ('Eleştirel Yaklaşımlar', 'Eleştirel Yaklaşımlar'),
+          ('21. Yüzyılın İlk', 'Türk Sineması'), ('Dijitalleşmenin', 'Teknolojik Boyut'),
+          ('Dijital İletişimi', 'İletişimi Anlamak\u00a05'), ('Örneklerle', 'Araştırma Yöntemleri'),
+          ('Dijitalleşen', 'Reklamcılık ve Etik'), ('Sinema Araştırmaları', 'Sinema Araştırmaları'),
+          ('Sinema Felsefesi', 'Sinema Felsefesi'), ('2. Küresel', 'Tarım Forumu'),
+          ('Sinema Toplum', 'Sinema ve Toplum'), ("A'dan Z'ye", 'İletişim Çalışmaları\u00a07'),
+          ('21. Yüzyıl Medya', 'Medya Çalışmaları'), ('Siyasal İletişim: Uygulamalı', 'Siyasal İletişim\u00a0II'),
+          ('Siyasal İletişim: Teorik', 'Siyasal İletişim\u00a0I'), ('Kültür Odaklı', 'Kültür ve Halkla İlişkiler'),
+          ('Dijital Çağın', 'Okuryazar Bireyler'), ('Toplumsal Hareketler', 'Toplumsal Hareketler'),
+          ('Public Relations in', 'Networked Publics'), ('Public Relations and', 'PR Theories'),
+          ('Research Methods', 'Research Methods')]
+
+
+def etiket(kitap):
+    for bas, ad in ETIKET:
+        if kitap.startswith(bas):
+            return ad
+    return kitap.split(':')[0]
+
+
+# özel cilt: (cilt bezi, deri etiket) çiftleri
+CILT = [('#1f3b63', '#7a1f24'), ('#8b2a1f', '#1b1b1b'), ('#1f4a35', '#5a1f1f'), ('#c9a227', '#5a1f1f'),
+        ('#5a1f1f', '#1b1b1b'), ('#e9e1cf', '#1f3b63'), ('#7a4a24', '#1f4a35'), ('#a3233f', '#1b1b1b'),
+        ('#1b1b1b', '#7a1f24'), ('#d8731e', '#2a1a12'), ('#2e5c6e', '#5a1f1f'), ('#b57a3c', '#5a1f1f')]
+SIRA = [0, 3, 8, 1, 6, 5, 10, 2, 9, 4, 11, 7]
+
 # kapağı olmayan kitaplar için cilt bezi renkleri
 BEZ = ['#1f3a5f', '#6b1f2a', '#2f4a3a', '#8a6a2b', '#3b3f4a', '#2b74ab', '#4a2f45', '#111111']
 INGILIZCE = ('Public Relations', 'Research Methods', 'News Consumption')
@@ -169,8 +196,8 @@ def uret():
         if k['kitap'].startswith('Siyasal İletişim'):
             kisa = k['kitap']
         yol = kapak_bul(k['kitap'])
-        rk = renk(yol, k['kitap'])
-        yazi = '#111' if acik_mi(rk) else '#fff'
+        rk, et = CILT[SIRA[i % 12] if i < 12 else SIRA[(i * 5) % 12]]
+        yazi = '#e6c66e'
         h = int(hashlib.md5(k['kitap'].encode()).hexdigest(), 16)
         gen = 32 + h % 20               # 32-51 px
         boy = 80 + (h >> 8) % 19        # sırt yüksekliği, rafın yüzdesi
@@ -179,28 +206,25 @@ def uret():
             tur = 1
         kk = SIRT_KISA.get(k['kitap']) or SIRT_KISA.get(k['kitap'].split(':')[0])
         lang = ' lang="en"' if k['kitap'].startswith(INGILIZCE) else ''
-        if kk and kk != kisa:
-            ad_html = f'<span class="sirt-ad uzun"{lang}>{e(kisa)}</span><span class="sirt-ad kisa"{lang}>{e(kk)}</span>'
-        else:
-            ad_html = f'<span class="sirt-ad"{lang}>{e(kisa)}</span>'
+        ad_html = f'<span class="sirt-ad"{lang}>{e(etiket(k["kitap"]))}</span>'
         if k['kitap'].startswith(YATIK):
             uz = 150 + h % 26
             yigin.append(
-                f'<button type="button" class="yatik v{tur}" style="--r:{rk};--y:{yazi};--g:{int(gen*.8)}px;--u:{uz}px;--k:{(h>>4)%9-4}px"'
+                f'<button type="button" class="yatik cilt" style="--r:{rk};--e:{et};--y:{yazi};--g:{int(gen*.8)}px;--u:{uz}px;--k:{(h>>4)%9-4}px"'
                 f' data-kitap="{e(k["kitap"])}" data-baslik="{e(k["baslik"])}" data-yazar="{e(k["yazar"])}"'
                 f' data-ed="{e(k["ed"])}" data-yayinevi="{e(k["yayinevi"])}" data-yil="{k["yil"]}"'
                 f' data-kapak="{"/" + yol if yol else ""}" aria-label="{e(kisa)} ({k["yil"]}): bölümümü göster">'
-                f'<span class="sirt-ic"><span class="sirt-ad"{lang}>{e(kk or kisa)}</span><span class="sirt-amb">{e(amblem(k["yayinevi"]))}</span></span></button>')
+                f'<span class="sirt-ic"><span class="sirt-ad"{lang}>{e(etiket(k["kitap"]))}</span><span class="sirt-yil">{k["yil"]}</span></span></button>')
             continue
         if len(parca) == 7:
             parca.append(MIKROFON + CERCEVE)
         egik = ' egik' if k['kitap'].startswith(EGIK) else ''
         parca.append(
-            f'<button type="button" class="sirt v{tur}{egik}" style="--r:{rk};--y:{yazi};--g:{gen}px;--b:{boy}%"'
+            f'<button type="button" class="sirt cilt{egik}" style="--r:{rk};--e:{et};--y:{yazi};--g:{gen}px;--b:{boy}%"'
             f' data-kitap="{e(k["kitap"])}" data-baslik="{e(k["baslik"])}" data-yazar="{e(k["yazar"])}"'
             f' data-ed="{e(k["ed"])}" data-yayinevi="{e(k["yayinevi"])}" data-yil="{k["yil"]}"'
             f' data-kapak="{"/" + yol if yol else ""}" aria-label="{e(kisa)} ({k["yil"]}): bölümümü göster">'
-            f'<span class="sirt-ic">{ad_html}<span class="sirt-amb">{e(amblem(k["yayinevi"]))}</span></span></button>')
+            f'<span class="sirt-ic">{ad_html}<span class="sirt-yil">{k["yil"]}</span></span></button>')
     return ('<!--RAF-BASLA-->\n'
             f'      <h3 class="alt-baslik">Bölüm yazdığım kitaplar</h3>\n'
             f'      <p class="raf-not">{len(kitaplar)} kitap. Bir kitabın sırtına dokunun, bölümüm açılsın.</p>\n'
