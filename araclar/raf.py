@@ -39,8 +39,29 @@ SIRT_KISA = {
     'Dijitalleşen Dünyada Reklamcılık ve Etik': 'Reklamcılık ve Etik',
     'Sinema Araştırmaları ve Film Çözümlemeleri': 'Sinema Araştırmaları',
     'Public Relations in the Networked Publics': 'Networked Publics',
-    'Dijitalleşmenin Teknolojik Boyutu': 'Dijitalleşmenin Teknolojik Boyutu',
+    "A'dan Z'ye İletişim Çalışmaları-7": "A'dan Z'ye İletişim\u00a07",
+    'Siyasal İletişim: Uygulamalı Tartışmalar': 'Siyasal İletişim Uygulamalı',
+    'Siyasal İletişim: Teorik Tartışmalar': 'Siyasal İletişim Teorik',
+    'Kültür Odaklı Halkla İlişkiler ve Reklam': 'Kültür Odaklı Halkla İlişkiler',
+    'Dijital Çağın Okuryazar Bireyleri': 'Okuryazar Bireyler',
+    'Toplumsal Hareketler ve Medya': 'Toplumsal Hareketler',
+    'Public Relations and Advertising Theories': 'PR Theories',
+    'Research Methods and Techniques in Public Relations and Advertising': 'Research Methods',
+    'Sinema Toplum İlişkileri Üzerine Çözümlemeler': 'Sinema Toplum İlişkileri',
 }
+# sırt dibindeki yayınevi amblemi
+AMBLEM = [('Nobel', 'nobel'), ('Palet', 'palet'), ('Peter Lang', 'PL'), ('Akademisyen', 'AK'),
+          ('Literatürk', 'LT'), ('Eğitim', 'EĞİTİM'), ('İksad', 'İKSAD'), ('UBAK', 'UBAK'),
+          ('Tablet', 'TABLET'), ('Kültür', 'KÜLTÜR'), ('MEB', 'MEB')]
+
+
+def amblem(y):
+    for k, v in AMBLEM:
+        if y.startswith(k) or k in y:
+            return v
+    return ''
+
+
 # kapağı olmayan kitaplar için cilt bezi renkleri
 BEZ = ['#1f3a5f', '#6b1f2a', '#2f4a3a', '#8a6a2b', '#3b3f4a', '#2b74ab', '#4a2f45', '#111111']
 INGILIZCE = ('Public Relations', 'Research Methods', 'News Consumption')
@@ -109,24 +130,27 @@ def uret():
         rk = renk(yol, k['kitap'])
         yazi = '#111' if acik_mi(rk) else '#fff'
         h = int(hashlib.md5(k['kitap'].encode()).hexdigest(), 16)
-        gen = 34 + h % 17               # 34-50 px
-        boy = 86 + (h >> 8) % 15        # sırt yüksekliği, rafın yüzdesi
-        kk = SIRT_KISA.get(k['kitap'].split(':')[0])
+        gen = 32 + h % 20               # 32-51 px
+        boy = 80 + (h >> 8) % 19        # sırt yüksekliği, rafın yüzdesi
+        tur = (h >> 16) % 3             # 0 yaldız, 1 modern, 2 etiketli
+        if tur == 2 and gen < 40:
+            tur = 1
+        kk = SIRT_KISA.get(k['kitap']) or SIRT_KISA.get(k['kitap'].split(':')[0])
         lang = ' lang="en"' if k['kitap'].startswith(INGILIZCE) else ''
         if kk and kk != kisa:
             ad_html = f'<span class="sirt-ad uzun"{lang}>{e(kisa)}</span><span class="sirt-ad kisa"{lang}>{e(kk)}</span>'
         else:
             ad_html = f'<span class="sirt-ad"{lang}>{e(kisa)}</span>'
         parca.append(
-            f'<button type="button" class="sirt" style="--r:{rk};--y:{yazi};--g:{gen}px;--b:{boy}%"'
+            f'<button type="button" class="sirt v{tur}" style="--r:{rk};--y:{yazi};--g:{gen}px;--b:{boy}%"'
             f' data-kitap="{e(k["kitap"])}" data-baslik="{e(k["baslik"])}" data-yazar="{e(k["yazar"])}"'
             f' data-ed="{e(k["ed"])}" data-yayinevi="{e(k["yayinevi"])}" data-yil="{k["yil"]}"'
             f' data-kapak="{"/" + yol if yol else ""}" aria-label="{e(kisa)} ({k["yil"]}): bölümümü göster">'
-            f'<span class="sirt-ic">{ad_html}<span class="sirt-yil">{k["yil"]}</span></span></button>')
+            f'<span class="sirt-ic">{ad_html}<span class="sirt-amb">{e(amblem(k["yayinevi"]))}</span></span></button>')
     return ('<!--RAF-BASLA-->\n'
             f'      <h3 class="alt-baslik">Bölüm yazdığım kitaplar</h3>\n'
             f'      <p class="raf-not">{len(kitaplar)} kitap. Bir kitabın sırtına dokunun, bölümüm açılsın.</p>\n'
-            '      <div class="kitaplik" id="kitaplik">' + ''.join(parca) + '</div>\n'
+            '      <div class="dolap"><div class="kitaplik" id="kitaplik">' + ''.join(parca) + '<span class="dayak" aria-hidden="true"></span></div></div>\n'
             '      <!--RAF-BITIR-->')
 
 
