@@ -119,9 +119,25 @@ def e(x):
     return html.escape(x, quote=True)
 
 
+YATIK = ('Public Relations', 'Research Methods')   # üst üste yatık duracaklar
+EGIK = 'Sinema Felsefesi'                           # yana yaslanan kitap
+
+SAKSI = ('<span class="obje saksi" aria-hidden="true"><svg viewBox="0 0 60 90"><g fill="none" stroke-linecap="round">'
+         '<path d="M30 52 C24 38 14 34 8 36" stroke="#4f7a3a" stroke-width="5"/><path d="M30 52 C36 36 46 30 54 33" stroke="#5f8f45" stroke-width="5"/>'
+         '<path d="M30 54 C28 36 30 20 34 10" stroke="#6ea24f" stroke-width="5"/><path d="M30 54 C22 44 18 30 20 22" stroke="#4a7236" stroke-width="4"/></g>'
+         '<path d="M12 54h36l-5 34H17z" fill="#b5653b"/><path d="M10 50h40v8H10z" fill="#c8764a"/><path d="M12 58h36v3H12z" fill="rgba(0,0,0,.18)"/></svg></span>')
+MIKROFON = ('<span class="obje mik" aria-hidden="true"><svg viewBox="0 0 50 110"><defs><linearGradient id="mk" x1="0" x2="1">'
+            '<stop offset="0" stop-color="#3a3a3a"/><stop offset=".45" stop-color="#cfcfcf"/><stop offset="1" stop-color="#2a2a2a"/></linearGradient></defs>'
+            '<rect x="11" y="4" width="28" height="44" rx="14" fill="url(#mk)"/><g stroke="rgba(0,0,0,.35)" stroke-width="1">'
+            '<path d="M13 14h24M12 20h26M12 26h26M12 32h26M13 38h24"/></g><path d="M25 48v44" stroke="#2b2b2b" stroke-width="4"/>'
+            '<ellipse cx="25" cy="102" rx="20" ry="6" fill="#1f1f1f"/><path d="M8 100h34v3H8z" fill="#444"/></svg></span>')
+
+CERCEVE = '<span class="obje cerceve" aria-hidden="true"><span><img src="/img/portre.jpg" alt="" loading="lazy"></span></span>'
+
+
 def uret():
     kitaplar = veri()
-    parca = []
+    parca, yigin = [], []
     for i, k in enumerate(kitaplar):
         kisa = SIRT.get(k['kitap'].split(':')[0], k['kitap'].split(':')[0])
         if k['kitap'].startswith('Siyasal İletişim'):
@@ -141,8 +157,20 @@ def uret():
             ad_html = f'<span class="sirt-ad uzun"{lang}>{e(kisa)}</span><span class="sirt-ad kisa"{lang}>{e(kk)}</span>'
         else:
             ad_html = f'<span class="sirt-ad"{lang}>{e(kisa)}</span>'
+        if k['kitap'].startswith(YATIK):
+            uz = 150 + h % 26
+            yigin.append(
+                f'<button type="button" class="yatik v{tur}" style="--r:{rk};--y:{yazi};--g:{int(gen*.8)}px;--u:{uz}px;--k:{(h>>4)%9-4}px"'
+                f' data-kitap="{e(k["kitap"])}" data-baslik="{e(k["baslik"])}" data-yazar="{e(k["yazar"])}"'
+                f' data-ed="{e(k["ed"])}" data-yayinevi="{e(k["yayinevi"])}" data-yil="{k["yil"]}"'
+                f' data-kapak="{"/" + yol if yol else ""}" aria-label="{e(kisa)} ({k["yil"]}): bölümümü göster">'
+                f'<span class="sirt-ic"><span class="sirt-ad"{lang}>{e(kk or kisa)}</span><span class="sirt-amb">{e(amblem(k["yayinevi"]))}</span></span></button>')
+            continue
+        if len(parca) == 11:
+            parca.append(MIKROFON + CERCEVE + '<span class="raf-kir" aria-hidden="true"></span>')
+        egik = ' egik' if k['kitap'].startswith(EGIK) else ''
         parca.append(
-            f'<button type="button" class="sirt v{tur}" style="--r:{rk};--y:{yazi};--g:{gen}px;--b:{boy}%"'
+            f'<button type="button" class="sirt v{tur}{egik}" style="--r:{rk};--y:{yazi};--g:{gen}px;--b:{boy}%"'
             f' data-kitap="{e(k["kitap"])}" data-baslik="{e(k["baslik"])}" data-yazar="{e(k["yazar"])}"'
             f' data-ed="{e(k["ed"])}" data-yayinevi="{e(k["yayinevi"])}" data-yil="{k["yil"]}"'
             f' data-kapak="{"/" + yol if yol else ""}" aria-label="{e(kisa)} ({k["yil"]}): bölümümü göster">'
@@ -150,7 +178,7 @@ def uret():
     return ('<!--RAF-BASLA-->\n'
             f'      <h3 class="alt-baslik">Bölüm yazdığım kitaplar</h3>\n'
             f'      <p class="raf-not">{len(kitaplar)} kitap. Bir kitabın sırtına dokunun, bölümüm açılsın.</p>\n'
-            '      <div class="dolap"><div class="kitaplik" id="kitaplik">' + ''.join(parca) + '<span class="dayak" aria-hidden="true"></span></div></div>\n'
+            '      <div class="dolap"><div class="kitaplik" id="kitaplik">' + ''.join(parca) + '<span class="dayak" aria-hidden="true"></span><span class="yigin">' + ''.join(yigin) + '</span>' + SAKSI + '</div></div>\n'
             '      <!--RAF-BITIR-->')
 
 
